@@ -1,0 +1,3316 @@
+{
+ "top": "soc",
+ "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 21.0.0.21000334)",
+ "sources": [
+  "platform/rtl/picorv32/picorv32.v",
+  "studies/seu/rtl/variants/tmr_core.v",
+  "platform/rtl/soc/soc.v"
+ ],
+ "ff_bits": 1808,
+ "ffs": [
+  {
+   "signal": "bad_addr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.alu_out_q",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.count_cycle",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.count_instr",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.cpu_state",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.decoded_imm",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.decoded_imm_j",
+   "bits": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "also": {
+    "20": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   }
+  },
+  {
+   "signal": "cpu.cpu_a.decoded_rd",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.decoded_rs1",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.decoded_rs2",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.decoder_pseudo_trigger",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.decoder_trigger",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_add",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_addi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_and",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_andi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_auipc",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_beq",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_bge",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_bgeu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_blt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_bltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_bne",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_fence",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_jal",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_jalr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_lb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_lbu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_lh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_lhu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_lui",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_lw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_or",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_ori",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_rdcycle",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_rdcycleh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_rdinstr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_rdinstrh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sll",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_slli",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_slt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_slti",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sltiu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sra",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_srai",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_srl",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_srli",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sub",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_sw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_xor",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.instr_xori",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_alu_reg_imm",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_alu_reg_reg",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_beq_bne_blt_bge_bltu_bgeu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_compare",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_jalr_addi_slti_sltiu_xori_ori_andi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_lb_lh_lw_lbu_lhu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_lbu_lhu_lw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_lui_auipc_jal",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_lui_auipc_jal_jalr_addi_add_sub",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_sb_sh_sw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_sll_srl_sra",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_slli_srli_srai",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_slti_blt_slt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.is_sltiu_bltu_sltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.latched_branch",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.latched_is_lb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.latched_is_lh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.latched_is_lu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.latched_rd",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.latched_stalu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.latched_store",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_addr",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_do_prefetch",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_do_rdata",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_do_rinst",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_do_wdata",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_instr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_rdata_q",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_state",
+   "bits": [
+    0,
+    1
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_valid",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_wdata",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_wordsize",
+   "bits": [
+    0,
+    1
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.mem_wstrb",
+   "bits": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.reg_next_pc",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.reg_op1",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.reg_op2",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.reg_out",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.reg_pc",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.reg_sh",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_a.trap",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.alu_out_q",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.count_cycle",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.count_instr",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.cpu_state",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.decoded_imm",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.decoded_imm_j",
+   "bits": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "also": {
+    "20": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   }
+  },
+  {
+   "signal": "cpu.cpu_b.decoded_rd",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.decoded_rs1",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.decoded_rs2",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.decoder_pseudo_trigger",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.decoder_trigger",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_add",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_addi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_and",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_andi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_auipc",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_beq",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_bge",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_bgeu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_blt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_bltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_bne",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_fence",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_jal",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_jalr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_lb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_lbu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_lh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_lhu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_lui",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_lw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_or",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_ori",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_rdcycle",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_rdcycleh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_rdinstr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_rdinstrh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sll",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_slli",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_slt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_slti",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sltiu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sra",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_srai",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_srl",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_srli",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sub",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_sw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_xor",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.instr_xori",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_alu_reg_imm",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_alu_reg_reg",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_beq_bne_blt_bge_bltu_bgeu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_compare",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_jalr_addi_slti_sltiu_xori_ori_andi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_lb_lh_lw_lbu_lhu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_lbu_lhu_lw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_lui_auipc_jal",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_lui_auipc_jal_jalr_addi_add_sub",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_sb_sh_sw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_sll_srl_sra",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_slli_srli_srai",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_slti_blt_slt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.is_sltiu_bltu_sltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.latched_branch",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.latched_is_lb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.latched_is_lh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.latched_is_lu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.latched_rd",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.latched_stalu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.latched_store",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_addr",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_do_prefetch",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_do_rdata",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_do_rinst",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_do_wdata",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_instr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_rdata_q",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_state",
+   "bits": [
+    0,
+    1
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_valid",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_wdata",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_wordsize",
+   "bits": [
+    0,
+    1
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.mem_wstrb",
+   "bits": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.reg_next_pc",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.reg_op1",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.reg_op2",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.reg_out",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.reg_pc",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.reg_sh",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_b.trap",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.alu_out_q",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.count_cycle",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.count_instr",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.cpu_state",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.decoded_imm",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.decoded_imm_j",
+   "bits": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "also": {
+    "20": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   }
+  },
+  {
+   "signal": "cpu.cpu_c.decoded_rd",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.decoded_rs1",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.decoded_rs2",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.decoder_pseudo_trigger",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.decoder_trigger",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_add",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_addi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_and",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_andi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_auipc",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_beq",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_bge",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_bgeu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_blt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_bltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_bne",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_fence",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_jal",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_jalr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_lb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_lbu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_lh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_lhu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_lui",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_lw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_or",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_ori",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_rdcycle",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_rdcycleh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_rdinstr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_rdinstrh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sll",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_slli",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_slt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_slti",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sltiu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sra",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_srai",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_srl",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_srli",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sub",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_sw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_xor",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.instr_xori",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_alu_reg_imm",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_alu_reg_reg",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_beq_bne_blt_bge_bltu_bgeu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_compare",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_jalr_addi_slti_sltiu_xori_ori_andi",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_lb_lh_lw_lbu_lhu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_lbu_lhu_lw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_lui_auipc_jal",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_lui_auipc_jal_jalr_addi_add_sub",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_sb_sh_sw",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_sll_srl_sra",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_slli_srli_srai",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_slti_blt_slt",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.is_sltiu_bltu_sltu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.latched_branch",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.latched_is_lb",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.latched_is_lh",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.latched_is_lu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.latched_rd",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.latched_stalu",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.latched_store",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_addr",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_do_prefetch",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_do_rdata",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_do_rinst",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_do_wdata",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_instr",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_rdata_q",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_state",
+   "bits": [
+    0,
+    1
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_valid",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_wdata",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_wordsize",
+   "bits": [
+    0,
+    1
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.mem_wstrb",
+   "bits": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.reg_next_pc",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.reg_op1",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.reg_op2",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.reg_out",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.reg_pc",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.reg_sh",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "signal": "cpu.cpu_c.trap",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "done",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "mem_rdata",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "mem_ready",
+   "bits": [
+    0
+   ]
+  },
+  {
+   "signal": "out_data",
+   "bits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "signal": "out_valid",
+   "bits": [
+    0
+   ]
+  }
+ ],
+ "memories": [
+  {
+   "name": "cpu.cpu_a.cpuregs",
+   "width": 32,
+   "depth": 32,
+   "offset": 0
+  },
+  {
+   "name": "cpu.cpu_b.cpuregs",
+   "width": 32,
+   "depth": 32,
+   "offset": 0
+  },
+  {
+   "name": "cpu.cpu_c.cpuregs",
+   "width": 32,
+   "depth": 32,
+   "offset": 0
+  },
+  {
+   "name": "ram",
+   "width": 32,
+   "depth": 16384,
+   "offset": 0
+  }
+ ]
+}

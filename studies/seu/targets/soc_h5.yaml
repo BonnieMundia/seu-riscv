@@ -1,0 +1,40 @@
+# Fault targets of the SEU study, variant H5: full TMR, three unmodified PicoRV32 cores
+# (cpu.cpu_a/b/c) and a majority voter on their outputs (studies/seu/rtl/variants/tmr_core.v).
+# Checked by: make targets VARIANT=h5
+# Units keep E1's meaning, over all three cores: `pc` = reg_pc + reg_next_pc of every copy,
+# and so on. The voters are logic only (no flip-flops). Each core also keeps a mem_instr
+# flip-flop here (it drives a port of a kept sub-module), which H0 had removed as unused.
+
+ff_list: ff_list_h5.json          # make ffs VARIANT=h5
+
+memories:
+  cpu.cpu_a.cpuregs: {unit: regfile, words: [1, 31]}
+  cpu.cpu_b.cpuregs: {unit: regfile, words: [1, 31]}
+  cpu.cpu_c.cpuregs: {unit: regfile, words: [1, 31]}
+  ram:
+    exclude: "RAM is assumed ECC-protected (CLAUDE.md, key assumptions)"
+
+exclude:
+  - {signal: mem_ready, reason: "SoC memory controller, not the core"}
+  - {signal: mem_rdata, reason: "SoC memory controller (RAM read data); RAM side assumed ECC"}
+  - {signal: out_data,  reason: "test harness output port (observation point)"}
+  - {signal: out_valid, reason: "test harness output port (observation point)"}
+  - {signal: done,      reason: "test harness done flag (observation point)"}
+  - {signal: bad_addr,  reason: "debug flag of the SoC, not the core"}
+  - {signal: cpu.cpu_a.reg_pc,      bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.cpu_a.reg_next_pc, bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.cpu_a.mem_addr,    bits: [0, 1], reason: "always 0: word-aligned bus address (picorv32.v line 382)"}
+  - {signal: cpu.cpu_b.reg_pc,      bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.cpu_b.reg_next_pc, bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.cpu_b.mem_addr,    bits: [0, 1], reason: "always 0: word-aligned bus address (picorv32.v line 382)"}
+  - {signal: cpu.cpu_c.reg_pc,      bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.cpu_c.reg_next_pc, bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.cpu_c.mem_addr,    bits: [0, 1], reason: "always 0: word-aligned bus address (picorv32.v line 382)"}
+
+units:
+  pc:       [cpu.cpu_*.reg_pc, cpu.cpu_*.reg_next_pc]
+  control:  [cpu.cpu_*.cpu_state, cpu.cpu_*.trap, cpu.cpu_*.latched_*]
+  decoder:  [cpu.cpu_*.instr_*, cpu.cpu_*.is_*, cpu.cpu_*.decoded_*, cpu.cpu_*.decoder_trigger, cpu.cpu_*.decoder_pseudo_trigger]
+  alu:      [cpu.cpu_*.reg_op1, cpu.cpu_*.reg_op2, cpu.cpu_*.reg_out, cpu.cpu_*.alu_out_q, cpu.cpu_*.reg_sh]
+  memif:    [cpu.cpu_*.mem_*]
+  counters: [cpu.cpu_*.count_cycle, cpu.cpu_*.count_instr]

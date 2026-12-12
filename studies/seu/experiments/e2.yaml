@@ -1,0 +1,13 @@
+# E2: hardening variants (RQ2). 6 variants x 2 workloads x 8 cells x 2,401 = 230,496 runs.
+# 2,401 = +/- 2% at 95% confidence (Leveugle 2009, p = 0.5). H0 is included (not in the original
+# plan) so every variant is compared with a baseline sampled the same way.
+# Cells: the 7 units of each variant + `chip` (a flip anywhere in the core, uniform over all its
+# fault sites). Predictions: studies/seu/docs/hypotheses.md (E2), committed before this ran.
+# Approved by Boniface 12 Dec 2026: make campaign EXP=e2 CONFIRM=1
+name: e2
+study: seu
+variant: [h0, h1, h2, h3, h4, h5]
+workloads: [w1_matmul, w4_attitude]
+units: [all, chip]
+runs_per_cell: 2401
+seed: 20261212

@@ -1,0 +1,32 @@
+{
+ "variant": "h0",
+ "top": "picorv32",
+ "yosys": "Yosys 0.69+post (git sha1 143eb14f9cc55d6f8927e68523b0c9d2166ed02c, Release, AppleClang clang++ 21.0.0.21000334)",
+ "cells": 9230,
+ "flip_flops": 1565,
+ "logic_cells": 7665,
+ "by_type": {
+  "$_ANDNOT_": 243,
+  "$_AND_": 1551,
+  "$_DFFE_PN_": 4,
+  "$_DFFE_PP_": 1204,
+  "$_DFF_P_": 59,
+  "$_MUX_": 1321,
+  "$_NAND_": 2503,
+  "$_NOR_": 288,
+  "$_NOT_": 18,
+  "$_ORNOT_": 701,
+  "$_OR_": 702,
+  "$_SDFFCE_PN0P_": 31,
+  "$_SDFFCE_PP0P_": 4,
+  "$_SDFFE_PN0P_": 158,
+  "$_SDFFE_PN1P_": 2,
+  "$_SDFFE_PP0P_": 1,
+  "$_SDFFE_PP1P_": 3,
+  "$_SDFF_PN0_": 97,
+  "$_SDFF_PN1_": 1,
+  "$_SDFF_PP0_": 1,
+  "$_XNOR_": 116,
+  "$_XOR_": 222
+ }
+}

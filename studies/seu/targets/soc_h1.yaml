@@ -1,0 +1,36 @@
+# Fault targets of the SEU study, variant H1: register file with one parity bit per word.
+# Same units and exclusions as soc_h0.yaml; only the register file changes. Checked by:
+#   make targets VARIANT=h1
+# The parity bits are fault targets too (CLAUDE.md: "inject into parity/ECC bits"): each
+# register word is 33 flip-flops, {parity, data}.
+
+ff_list: ff_list_h1.json          # make ffs VARIANT=h1
+
+# The run stops as `detected` when this signal is 1 (a parity error on a value the core uses).
+detect: cpu.seu_err
+
+memories:
+  cpu.cpuregs.regs:
+    unit: regfile
+    words: [1, 31]                # x1..x31 (word 0 is never written or read)
+  ram:
+    exclude: "RAM is assumed ECC-protected (CLAUDE.md, key assumptions)"
+
+exclude: &soc_exclude
+  - {signal: mem_ready, reason: "SoC memory controller, not the core"}
+  - {signal: mem_rdata, reason: "SoC memory controller (RAM read data); RAM side assumed ECC"}
+  - {signal: out_data,  reason: "test harness output port (observation point)"}
+  - {signal: out_valid, reason: "test harness output port (observation point)"}
+  - {signal: done,      reason: "test harness done flag (observation point)"}
+  - {signal: bad_addr,  reason: "debug flag of the SoC, not the core"}
+  - {signal: cpu.reg_pc,      bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.reg_next_pc, bits: [0],    reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.mem_addr,    bits: [0, 1], reason: "always 0: word-aligned bus address (picorv32.v line 382)"}
+
+units:
+  pc:       [cpu.reg_pc, cpu.reg_next_pc]
+  control:  [cpu.cpu_state, cpu.trap, cpu.latched_*]
+  decoder:  [cpu.instr_*, cpu.is_*, cpu.decoded_*, cpu.decoder_trigger, cpu.decoder_pseudo_trigger]
+  alu:      [cpu.reg_op1, cpu.reg_op2, cpu.reg_out, cpu.alu_out_q, cpu.reg_sh]
+  memif:    [cpu.mem_*]
+  counters: [cpu.count_cycle, cpu.count_instr]

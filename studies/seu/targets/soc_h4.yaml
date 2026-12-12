@@ -1,0 +1,41 @@
+# Fault targets of the SEU study, variant H4 = H2 + H3: SEC-DED register file (39 flip-flops per
+# word, check bits included) and TMR on the PC and control state. Checked by:
+#   make targets VARIANT=h4
+# Each copy is a fault target; the voters are logic only (no flip-flops), so they cannot be hit
+# under this study's fault model. Units keep E1's meaning: `pc` = all 3 copies of reg_pc and
+# reg_next_pc, `control` = all 3 copies of the control state.
+
+ff_list: ff_list_h4.json          # make ffs VARIANT=h4
+
+# The run stops as `detected` when this signal is 1 (double error in a used word).
+detect: cpu.seu_err
+
+memories:
+  cpu.cpuregs.regs:
+    unit: regfile
+    words: [1, 31]
+  ram:
+    exclude: "RAM is assumed ECC-protected (CLAUDE.md, key assumptions)"
+
+exclude:
+  - {signal: mem_ready, reason: "SoC memory controller, not the core"}
+  - {signal: mem_rdata, reason: "SoC memory controller (RAM read data); RAM side assumed ECC"}
+  - {signal: out_data,  reason: "test harness output port (observation point)"}
+  - {signal: out_valid, reason: "test harness output port (observation point)"}
+  - {signal: done,      reason: "test harness done flag (observation point)"}
+  - {signal: bad_addr,  reason: "debug flag of the SoC, not the core"}
+  - {signal: cpu.reg_pc_tmr_a, bits: [0], reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.reg_next_pc_tmr_a, bits: [0], reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.reg_pc_tmr_b, bits: [0], reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.reg_next_pc_tmr_b, bits: [0], reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.reg_pc_tmr_c, bits: [0], reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.reg_next_pc_tmr_c, bits: [0], reason: "constant 0 in the gate-level netlist (no compressed ISA)"}
+  - {signal: cpu.mem_addr, bits: [0, 1], reason: "always 0: word-aligned bus address (picorv32.v line 382)"}
+
+units:
+  pc:       [cpu.reg_pc_tmr_*, cpu.reg_next_pc_tmr_*]
+  control:  [cpu.cpu_state_tmr_*, cpu.trap_tmr_*, cpu.latched_*]
+  decoder:  [cpu.instr_*, cpu.is_*, cpu.decoded_*, cpu.decoder_trigger, cpu.decoder_pseudo_trigger]
+  alu:      [cpu.reg_op1, cpu.reg_op2, cpu.reg_out, cpu.alu_out_q, cpu.reg_sh]
+  memif:    [cpu.mem_*]
+  counters: [cpu.count_cycle, cpu.count_instr]

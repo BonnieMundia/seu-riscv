@@ -1,0 +1,10 @@
+# E3: sample size (RQ3). PC unit on W2, H0, 20,000 runs (compare with E1's 1,068 runs).
+# Predictions: studies/seu/docs/hypotheses.md (E3), committed before this ran.
+# Approved by Boniface 12 Dec 2026: make campaign EXP=e3 CONFIRM=1
+name: e3
+study: seu
+variant: h0
+workloads: [w2_qsort]
+units: [pc]
+runs_per_cell: 20000
+seed: 20261213
