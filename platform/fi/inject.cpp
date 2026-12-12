@@ -11,6 +11,8 @@
 //   +sig=<name>          signal to flip, Yosys-style name: cpu.reg_pc, cpu.cpuregs[5]
 //   +bits=<b>[,<b>...]   bit(s) to flip together (one flip-flop may hold several bits)
 //   +cycle=<t>           flip after t clock cycles (same count as tb_soc's cycles=)
+//   +detect=<name>       error-detection signal of a hardened variant (e.g. cpu.seu_err):
+//                        the run stops with status "detected" the first cycle it is 1
 //   +resolve=<file>      do not simulate: check that every name in <file> (one per
 //                        line) can be found, print its width or "missing"
 // Without +sig the run is fault-free (used to check against golden_runs.json).
@@ -111,6 +113,9 @@ int main(int argc, char **argv) {
     std::string s = plusarg("max_cycles");
     long max_cycles = s.empty() ? 1000000 : std::atol(s.c_str());
     std::string sig = plusarg("sig");
+    vpiHandle detect = nullptr;
+    std::string det = plusarg("detect");
+    if (!det.empty() && !(detect = find(det))) die("detect signal not found: " + det);
     long inject_at = -1;
     std::vector<int> bits;
     vpiHandle target = nullptr;
@@ -147,6 +152,13 @@ int main(int argc, char **argv) {
             top->eval();                      // let combinational logic see the new value
             after = hexvalue(target);
             injected = true;
+        }
+        // A hardened variant raised its error flag: the system would trap or restart here.
+        if (detect) {
+            s_vpi_value dv;
+            dv.format = vpiIntVal;
+            vpi_get_value(detect, &dv);
+            if (dv.value.integer) { status = "detected"; break; }
         }
         // Same checks, in the same order, as tb_soc.v does at each rising edge.
         if (top->out_valid) {

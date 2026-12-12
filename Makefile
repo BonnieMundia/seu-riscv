@@ -15,9 +15,13 @@
 #   make rates EXP=x      failure rates + Wilson intervals + chi-square for campaign x
 #   make smoke            70-run smoke campaign (studies/$(STUDY)/experiments/smoke.yaml)
 #   make campaign EXP=x   run studies/$(STUDY)/experiments/x.yaml (> 1,000 runs: add CONFIRM=1)
+#   make variant-diff     show what make_core.py changed in PicoRV32 for VARIANT (h1-h4)
+#   make cells            Yosys cell + flip-flop counts of VARIANT (technology-independent cost)
 #   make clean            remove build outputs
 #   (check = golden, kept as an alias)
-# Choose the study with STUDY=seu|hdc (default seu), the program with PROG=<name> (default hello).
+# Choose the study with STUDY=seu|hdc (default seu), the program with PROG=<name> (default hello),
+# the SEU hardening variant with VARIANT=h0..h5 (default h0 = unmodified PicoRV32; see
+# studies/seu/rtl/variants/ and docs/learning/phase6.md). Every target above takes VARIANT.
 
 STUDY   ?= seu
 PROG    ?= hello
@@ -35,16 +39,33 @@ SWB     := build/$(STUDY)
 ELF     := $(SWB)/$(PROG).elf
 HEX     := $(SWB)/$(PROG).hex
 
-RTL     := platform/rtl/picorv32/picorv32.v platform/rtl/soc/soc.v
+# Core RTL per SEU variant. h1-h4 are generated copies of PicoRV32 (make_core.py), so the
+# upstream file is never edited; h5 is three upstream cores + a voter (tmr_core.v, which must
+# come before soc.v because it defines SEU_CORE).
+VARIANT ?= h0
+UPSTREAM := platform/rtl/picorv32/picorv32.v
+VDIR    := studies/seu/rtl/variants
+GENCORE := build/seu/rtl/picorv32_$(VARIANT).v
+CORE_h0 := $(UPSTREAM)
+CORE_h1 := $(GENCORE) $(VDIR)/regs_parity.v
+CORE_h2 := $(GENCORE) $(VDIR)/regs_secded.v
+CORE_h3 := $(GENCORE)
+CORE_h4 := $(GENCORE) $(VDIR)/regs_secded.v
+CORE_h5 := $(UPSTREAM) $(VDIR)/tmr_core.v
+ifeq ($(CORE_$(VARIANT)),)
+$(error unknown VARIANT=$(VARIANT) (h0..h5))
+endif
+RTL     := $(CORE_$(VARIANT)) platform/rtl/soc/soc.v
+# Build directories: h0 keeps the original names, other variants get a suffix.
+VSUFFIX := $(if $(filter h0,$(VARIANT)),,_$(VARIANT))
 TB      := platform/rtl/soc/tb_soc.v
 VFLAGS  := --binary -Wno-fatal --top-module tb_soc -j 0
-SIMBIN  := obj_dir/Vtb_soc
+SIMBIN  := obj_dir$(VSUFFIX)/Vtb_soc
 MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
-VARIANT ?= h0
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells
 all: sim
 
 sw: $(HEX)
@@ -63,17 +84,23 @@ $(SWB):
 	mkdir -p $@
 
 $(SIMBIN): $(RTL) $(TB)
-	verilator $(VFLAGS) $(RTL) $(TB)
+	verilator $(VFLAGS) -Mdir obj_dir$(VSUFFIX) $(RTL) $(TB)
+
+build/seu/rtl/picorv32_%.v: $(UPSTREAM) $(VDIR)/make_core.py
+	$(PYTHON) $(VDIR)/make_core.py $* $@
+
+variant-diff: $(GENCORE)
+	-diff -u $(UPSTREAM) $(GENCORE)
 
 sim: $(SIMBIN) $(HEX)
 	./$(SIMBIN) +hex=$(HEX) +max_cycles=$(MAXCYC)
 
 wave: $(HEX)
-	verilator $(VFLAGS) --trace -Mdir obj_dir_trace $(RTL) $(TB)
-	./obj_dir_trace/Vtb_soc +hex=$(HEX) +max_cycles=$(MAXCYC) +vcd
+	verilator $(VFLAGS) --trace -Mdir obj_dir_trace$(VSUFFIX) $(RTL) $(TB)
+	./obj_dir_trace$(VSUFFIX)/Vtb_soc +hex=$(HEX) +max_cycles=$(MAXCYC) +vcd
 
 golden:
-	$(PYTHON) platform/tests/check_golden.py --study $(STUDY)
+	$(PYTHON) platform/tests/check_golden.py --study $(STUDY) --variant $(VARIANT)
 
 check: golden
 
@@ -81,10 +108,12 @@ check: golden
 LOCKSTEP_LIST := $(shell $(PYTHON) platform/tests/list_programs.py --study $(STUDY))
 W ?= $(LOCKSTEP_LIST)
 
-lockstep:
+lockstep: $(RTL)
 	@for w in $(W); do \
 	  $(MAKE) -s sw STUDY=$(STUDY) PROG=$$w >/dev/null && \
 	  PATH="$(HOME)/.venv/bin:$$PATH" $(MAKE) -s -C platform/tests/cocotb WORKLOAD=$$w STUDY=$(STUDY) \
+	    VARIANT=$(VARIANT) RTL_SOURCES="$(addprefix $(CURDIR)/,$(RTL))" \
+	    LOCKSTEP_CORE=$(if $(filter h5,$(VARIANT)),cpu.cpu_a,cpu) \
 	    COCOTB_PLUSARGS=+hex=$(CURDIR)/$(SWB)/$$w.hex || exit 1; \
 	done
 
@@ -92,7 +121,7 @@ gate1: golden lockstep
 
 # Fault targets (see docs/learning/phase4.md): Yosys flip-flop list, then the descriptor
 # check (every flip-flop bit in exactly one unit, or excluded with a reason).
-ffs:
+ffs: $(RTL)
 	$(PYTHON) platform/synth/list_ffs.py --top soc --out $(TARGETS)/ff_list_$(VARIANT).json $(RTL)
 
 targets:
@@ -100,17 +129,20 @@ targets:
 
 # Fault-injection harness: the SoC (no testbench) + inject.cpp, every signal reachable
 # through VPI by name (--vpi --public-flat-rw). See platform/fi/inject.cpp.
-FIBIN := obj_dir_fi/Vinject
+# SEU_NO_GATE_CHECK: the register-file self-check (make_core.py) is for fault-free runs only;
+# an injected fault may legitimately break it.
+FIBIN := obj_dir_fi$(VSUFFIX)/Vinject
 fi: $(FIBIN)
 
 $(FIBIN): $(RTL) platform/fi/inject.cpp
 	verilator --cc --exe --build -j 0 -Wno-fatal -O3 --vpi --public-flat-rw --top-module soc \
-	  -Mdir obj_dir_fi -o Vinject $(RTL) platform/fi/inject.cpp
+	  -DSEU_NO_GATE_CHECK -Mdir obj_dir_fi$(VSUFFIX) -o Vinject $(RTL) platform/fi/inject.cpp
 
-fi-test: $(FIBIN)
+fi-test:
+	@for v in h0 h1 h2 h3 h4 h5; do $(MAKE) -s fi VARIANT=$$v || exit 1; done
 	@for w in $(shell $(PYTHON) platform/tests/list_programs.py --study $(STUDY)); do \
 	  $(MAKE) -s sw STUDY=$(STUDY) PROG=$$w >/dev/null || exit 1; done
-	$(PYTHON) -m pytest -q platform/fi
+	$(PYTHON) -m pytest -q platform/fi studies/seu/rtl/variants
 
 # Campaigns: results go to studies/$(STUDY)/results/raw/ (git-ignored); re-running resumes.
 smoke: $(FIBIN)
@@ -127,9 +159,14 @@ rates:
 	@test -n "$(EXP)" || { echo "usage: make rates EXP=<name>"; exit 1; }
 	$(PYTHON) platform/stats/rates.py studies/$(STUDY)/results/raw/$(EXP).csv
 
+# Technology-independent cost of a variant: Yosys generic synthesis of the core only
+# (RAM left out), cell and flip-flop counts. SKY130 area/power/fmax: make synth (LibreLane).
+cells: $(RTL)
+	$(PYTHON) platform/synth/cells.py --variant $(VARIANT) --out studies/$(STUDY)/results/cells_$(VARIANT).json $(RTL)
+
 figures synth:
 	@echo "make $@: not implemented yet (see docs/platform.md)"; exit 1
 
 clean:
-	rm -rf obj_dir obj_dir_trace obj_dir_fi build tb_soc.vcd \
+	rm -rf obj_dir obj_dir_* build tb_soc.vcd \
 	       platform/tests/cocotb/sim_build platform/tests/cocotb/results.xml

@@ -43,3 +43,26 @@ def test_cell_seed_is_stable():
     # must never change between Python runs or machines (sha256, not hash())
     assert cell_seed(1, "w2_qsort", "pc") == cell_seed(1, "w2_qsort", "pc")
     assert cell_seed(1, "w2_qsort", "pc") != cell_seed(1, "w2_qsort", "alu")
+
+
+def test_chip_cell_samples_every_unit():
+    jobs = plan({**EXP, "units": ["chip"], "runs_per_cell": 400}, SITES, GOLDEN)
+    assert {j["unit"] for j in jobs} == {"chip"}
+    assert {j["site"].unit for j in jobs} == {"pc", "regfile"}      # drawn from all sites
+
+
+def test_all_plus_chip():
+    jobs = plan({**EXP, "units": ["all", "chip"]}, SITES, GOLDEN)
+    assert {j["unit"] for j in jobs} == {"pc", "regfile", "chip"}
+
+
+def test_h0_seed_formula_unchanged():
+    # E1 (h0) samples must stay reproducible after variants were added.
+    assert cell_seed(7, "w1", "pc") == cell_seed(7, "w1", "pc", "h0")
+    assert cell_seed(7, "w1", "pc", "h1") != cell_seed(7, "w1", "pc", "h0")
+
+
+def test_several_variants_get_distinct_ids():
+    exp = {**EXP, "variant": ["h0", "h1"]}
+    ids = [j["run_id"] for v in ("h0", "h1") for j in plan(exp, SITES, GOLDEN, v)]
+    assert len(set(ids)) == len(ids) and "seu-t-h1-w1-pc-00000" in ids

@@ -16,8 +16,16 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BINARY = os.path.join(ROOT, "obj_dir_fi", "Vinject")       # built by `make fi`
 
 
-def run(hexfile, max_cycles, site=None, cycle=None, binary=BINARY):
+def binary_for(variant):
+    """The harness of one SEU variant (make fi VARIANT=...): h0 keeps the original path."""
+    return BINARY if variant == "h0" else os.path.join(ROOT, f"obj_dir_fi_{variant}", "Vinject")
+
+
+def run(hexfile, max_cycles, site=None, cycle=None, binary=BINARY, detect=None):
+    """`detect`: name of a hardened variant's error signal; status "detected" if it fires."""
     args = [binary, f"+hex={hexfile}", f"+max_cycles={max_cycles}"]
+    if detect:
+        args.append(f"+detect={detect}")
     if site is not None:
         bits = (site.bit,) + tuple(site.also)
         args += [f"+sig={site.signal}", f"+bits={','.join(map(str, bits))}", f"+cycle={cycle}"]

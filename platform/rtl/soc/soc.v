@@ -10,6 +10,12 @@
 // mem_ready for one cycle. We answer every request one cycle later, with the read
 // data registered so it is valid in the same cycle mem_ready is high.
 
+// Which core: PicoRV32 by default. A hardening variant may define SEU_CORE first (for example
+// studies/seu/rtl/variants/tmr_core.v, three cores + voter), with the same ports and parameters.
+`ifndef SEU_CORE
+`define SEU_CORE picorv32
+`endif
+
 module soc #(
     parameter MEM_WORDS = 16384               // 64 KB as 32-bit words
 ) (
@@ -27,7 +33,7 @@ module soc #(
     wire [ 3:0] mem_wstrb;
     reg  [31:0] mem_rdata;
 
-    picorv32 #(
+    `SEU_CORE #(
         .ENABLE_COUNTERS (1),
         .ENABLE_COUNTERS64(1),
         .ENABLE_REGS_16_31(1),

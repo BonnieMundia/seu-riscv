@@ -7,6 +7,8 @@ Experiment file (YAML):
     name: smoke                 # used in run_id and file names
     study: seu
     variant: h0                 # descriptor = studies/<study>/targets/soc_<variant>.yaml
+                                # (or a list, e.g. [h0, h1]: one campaign over several
+                                # variants; every (variant, workload, unit) is one cell)
     workloads: [w2_qsort]       # must be in studies/<study>/results/golden_runs.json
     units: [pc, regfile]        # or "all"
     runs_per_cell: 10           # one cell = one (workload, unit) pair
@@ -40,7 +42,7 @@ import yaml
 
 import descriptor
 from classify import classify
-from injector import ROOT, run
+from injector import ROOT, binary_for, run
 
 COORD = os.path.join(ROOT, "..", "seu-riscv-coord")
 CONFIRM_ABOVE = 1000
@@ -49,44 +51,63 @@ FIELDS = ["run_id", "study", "variant", "workload", "unit", "signal", "bit", "al
           "detected", "seed"]
 
 
-def cell_seed(seed, workload, unit):
-    """A stable 64-bit seed per cell (Python's hash() changes between runs; sha256 does not)."""
-    digest = hashlib.sha256(f"{seed}/{workload}/{unit}".encode()).digest()
+CHIP = "chip"     # pseudo-unit: a flip anywhere in the core, uniform over ALL its fault sites
+
+
+def cell_seed(seed, workload, unit, variant="h0"):
+    """A stable 64-bit seed per cell (Python's hash() changes between runs; sha256 does not).
+    h0 keeps the E1 formula, so E1's samples can be reproduced exactly."""
+    key = f"{seed}/{workload}/{unit}" if variant == "h0" else f"{seed}/{variant}/{workload}/{unit}"
+    digest = hashlib.sha256(key.encode()).digest()
     return int.from_bytes(digest[:8], "little")
 
 
-def plan(exp, sites, golden):
-    """List of run descriptions, in a fixed order."""
-    units = sorted({s.unit for s in sites}) if exp["units"] == "all" else exp["units"]
+def variants_of(exp):
+    v = exp.get("variant", "h0")
+    return [v] if isinstance(v, str) else list(v)
+
+
+def plan(exp, sites, golden, variant=None):
+    """List of run descriptions for one variant, in a fixed order.
+    Units: a list, or "all" (every unit of the descriptor), optionally plus "chip" (see CHIP)."""
+    variant = variant or variants_of(exp)[0]
+    all_units = sorted({s.unit for s in sites})
+    units = []
+    for u in ([exp["units"]] if isinstance(exp["units"], str) else exp["units"]):
+        units += all_units if u == "all" else [u]
+    multi = len(variants_of(exp)) > 1
     jobs = []
     for w in exp["workloads"]:
         for u in units:
-            pool = [s for s in sites if s.unit == u]
+            pool = sites if u == CHIP else [s for s in sites if s.unit == u]
             if not pool:
                 sys.exit(f"unit {u} has no fault sites")
-            seed = cell_seed(exp["seed"], w, u)
+            seed = cell_seed(exp["seed"], w, u, variant)
             rng = random.Random(seed)
+            vtag = f"{variant}-" if multi else ""
             for i in range(exp["runs_per_cell"]):
                 site = rng.choice(pool)
                 cycle = rng.randrange(golden[w]["cycles"])
-                jobs.append({"run_id": f"{exp['study']}-{exp['name']}-{w}-{u}-{i:05d}",
-                             "workload": w, "unit": u, "site": site, "cycle": cycle,
-                             "seed": seed})
+                jobs.append({"run_id": f"{exp['study']}-{exp['name']}-{vtag}{w}-{u}-{i:05d}",
+                             "variant": variant, "workload": w, "unit": u, "site": site,
+                             "cycle": cycle, "seed": seed})
     return jobs
 
 
 def execute(job):
     """Runs in a worker process: one injection -> one CSV row."""
     g = job["golden"]
-    r = run(job["hex"], 2 * g["cycles"], site=job["site"], cycle=job["cycle"])
+    r = run(job["hex"], 2 * g["cycles"], site=job["site"], cycle=job["cycle"],
+            binary=job["binary"], detect=job["detect"])
     s = job["site"]
+    detected = r["status"] == "detected"
     return {
         "run_id": job["run_id"], "study": job["study"], "variant": job["variant"],
         "workload": job["workload"], "unit": job["unit"], "signal": s.signal, "bit": s.bit,
         "also": " ".join(map(str, s.also)), "cycle": job["cycle"],
-        "outcome": classify(r, g, detected=False), "sub_outcome": "",
+        "outcome": classify(r, g, detected=detected), "sub_outcome": "",
         "status": r["status"], "cycles_run": r["cycles"], "bad_addr": int(r["bad_addr"]),
-        "detected": 0, "seed": job["seed"],
+        "detected": int(detected), "seed": job["seed"],
     }
 
 
@@ -98,6 +119,8 @@ def tool_versions():
             return "unknown"
     return {"git_commit": out(["git", "rev-parse", "HEAD"]),
             "git_dirty": bool(out(["git", "status", "--porcelain", "--untracked-files=no"])),
+            # which tracked files differ from the commit (so a reader can judge if it matters)
+            "git_dirty_files": out(["git", "status", "--porcelain", "--untracked-files=no"]).splitlines(),
             "verilator": out(["verilator", "--version"]),
             "python": sys.version.split()[0]}
 
@@ -119,17 +142,37 @@ def main():
 
     with open(args.experiment) as f:
         exp = yaml.safe_load(f)
-    study, variant = exp["study"], exp["variant"]
-    desc, ff = descriptor.load(os.path.join(ROOT, f"studies/{study}/targets/soc_{variant}.yaml"))
-    sites = descriptor.sites(desc, ff)
-    with open(os.path.join(ROOT, f"studies/{study}/results/golden_runs.json")) as f:
+    study = exp["study"]
+    resdir = os.path.join(ROOT, f"studies/{study}/results")
+    with open(os.path.join(resdir, "golden_runs.json")) as f:
         golden = json.load(f)
     for w in exp["workloads"]:
         hexfile = os.path.join(ROOT, f"build/{study}/{w}.hex")
         if w not in golden or not os.path.exists(hexfile):
             sys.exit(f"{w}: needs a golden run and {hexfile} (run `make golden`)")
 
-    jobs = plan(exp, sites, golden)
+    jobs = []
+    for variant in variants_of(exp):
+        # Golden first (CLAUDE.md): a hardened variant must have passed `make golden
+        # VARIANT=...` with exactly the h0 outputs and cycle counts, and its harness must exist.
+        if variant != "h0":
+            gpath = os.path.join(resdir, f"golden_runs_{variant}.json")
+            if not os.path.exists(gpath):
+                sys.exit(f"{variant}: no {os.path.relpath(gpath, ROOT)} (run `make golden VARIANT={variant}`)")
+            with open(gpath) as f:
+                vg = json.load(f)
+            for w in exp["workloads"]:
+                if (vg.get(w, {}).get("outputs"), vg.get(w, {}).get("cycles")) != \
+                        (golden[w]["outputs"], golden[w]["cycles"]):
+                    sys.exit(f"{variant}/{w}: golden run differs from h0: not allowed to inject")
+        binary = binary_for(variant)
+        if not os.path.exists(binary):
+            sys.exit(f"{variant}: no harness {os.path.relpath(binary, ROOT)} (run `make fi VARIANT={variant}`)")
+        desc, ff = descriptor.load(os.path.join(ROOT, f"studies/{study}/targets/soc_{variant}.yaml"))
+        vjobs = plan(exp, descriptor.sites(desc, ff), golden, variant)
+        for j in vjobs:
+            j.update(binary=binary, detect=desc.get("detect"))
+        jobs += vjobs
     if len(jobs) > CONFIRM_ABOVE and not args.confirm:
         sys.exit(f"{len(jobs)} runs > {CONFIRM_ABOVE}: ask Boniface, then add --confirm")
 
@@ -142,7 +185,7 @@ def main():
             done = {row["run_id"] for row in csv.DictReader(f)}
     todo = [j for j in jobs if j["run_id"] not in done]
     for j in todo:
-        j.update(study=study, variant=variant, golden=golden[j["workload"]],
+        j.update(study=study, golden=golden[j["workload"]],
                  hex=os.path.join(ROOT, f"build/{study}/{j['workload']}.hex"))
 
     lock = os.path.join(COORD, "locks", f"campaign-{study}.lock")

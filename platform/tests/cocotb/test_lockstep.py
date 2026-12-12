@@ -65,7 +65,10 @@ async def lockstep(dut):
     await ClockCycles(dut.clk, 5)
     dut.resetn.value = 1
 
-    cpu = dut.cpu
+    # The core to watch: soc.cpu, or one copy inside a TMR wrapper (variant h5: cpu.cpu_a).
+    cpu = dut
+    for part in os.environ.get("LOCKSTEP_CORE", "cpu").split("."):
+        cpu = getattr(cpu, part)
     pcs, regwrites, stores, outputs = [], [], [], []
     cycles = 0
     while True:

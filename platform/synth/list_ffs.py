@@ -35,7 +35,13 @@ REG_DECL = re.compile(r"\breg\b")
 
 
 def run_yosys(top, files, json_path):
+    # A reg marked (* keep *) in the RTL (e.g. the three TMR copies of an SEU variant) must
+    # stay a separate flip-flop. Yosys keeps the wire, but opt_merge would still merge three
+    # flip-flops with identical inputs into one, so the flip-flops driving such wires get
+    # `keep` too (setattr on their input cone, one step).
     script = (f"read_verilog {' '.join(files)}; "
+              f"hierarchy -top {top}; proc; flatten; "
+              f"setattr -set keep 1 w:* a:keep %i %ci1 c:* %i; "
               f"synth -flatten -nofsm -top {top} -run :fine; "
               f"write_json {json_path}")
     subprocess.run(["yosys", "-q", "-p", script], check=True)
@@ -87,6 +93,20 @@ def memories(module):
                    "offset": int(p["OFFSET"], 2)}
 
 
+def walk(modules, name, prefix=""):
+    """Flip-flops and memories of module `name`, and of every sub-module instance that
+    synthesis kept as a separate module ((* keep_hierarchy *), e.g. the three cores of the
+    SEU variant h5): their names get the instance path as a prefix (cpu.cpu_a.reg_pc)."""
+    module = modules[name]
+    for regs in ff_bits(module):
+        yield "ff", [(prefix + n, i) for n, i in regs]
+    for m in memories(module):
+        yield "mem", {**m, "name": prefix + m["name"]}
+    for cname, cell in sorted(module["cells"].items()):
+        if cell["type"] in modules:
+            yield from walk(modules, cell["type"], f"{prefix}{cname}.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--top", required=True)
@@ -98,11 +118,16 @@ def main():
         js = os.path.join(tmp, "design.json")
         version = run_yosys(args.top, args.files, js)
         with open(js) as f:
-            module = json.load(f)["modules"][args.top]
+            modules = json.load(f)["modules"]
 
     bits = defaultdict(list)
     also = defaultdict(dict)
-    for regs in ff_bits(module):
+    mems = []
+    for kind, item in walk(modules, args.top):
+        if kind == "mem":
+            mems.append(item)
+            continue
+        regs = item
         sig, bit = regs[0]
         bits[sig].append(bit)
         if len(regs) > 1:
@@ -119,7 +144,7 @@ def main():
         "sources": [os.path.relpath(f) for f in args.files],
         "ff_bits": sum(len(f["bits"]) for f in ffs),
         "ffs": ffs,
-        "memories": sorted(memories(module), key=lambda m: m["name"]),
+        "memories": sorted(mems, key=lambda m: m["name"]),
     }
     with open(args.out, "w") as f:
         json.dump(out, f, indent=1)
