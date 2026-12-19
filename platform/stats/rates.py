@@ -65,6 +65,11 @@ def workload_test(rows):
 
 
 def summarise(df):
+    """Per unit (and per workload). A CSV with several variants (column `variant`, e.g. E2)
+    gives {"variants": {v: <one summary per variant>}}; a single-variant CSV keeps E1's shape."""
+    if "variant" in df and df["variant"].nunique() > 1:
+        return {"runs": len(df), "not_injected": int((df["outcome"] == "not_injected").sum()),
+                "variants": {v: summarise(d) for v, d in df.groupby("variant")}}
     used = df[df["outcome"] != "not_injected"]
     units = {}
     for u, rows in used.groupby("unit"):
@@ -79,13 +84,20 @@ def percent(x):
 
 
 def report(s):
+    if "variants" in s:
+        for v, sv in s["variants"].items():
+            print(f"===== variant {v} =====")
+            report(sv)
+            print()
+        return
     print(f"{s['runs']} runs, {s['not_injected']} not injected (left out)\n")
-    print(f"{'unit':10s} {'workload':15s} {'runs':>6s} {'failed':>6s} {'rate':>7s}  95% Wilson")
+    print(f"{'unit':10s} {'workload':15s} {'runs':>6s} {'failed':>6s} {'rate':>7s}  95% Wilson"
+          f"          detected")
     for u, d in sorted(s["units"].items(), key=lambda kv: -kv[1]["all_workloads"]["failure_rate"]):
         for w, c in sorted(d["workloads"].items()) + [("ALL", d["all_workloads"])]:
             lo, hi = c["ci95"]
             print(f"{u:10s} {w:15s} {c['runs']:6d} {c['failures']:6d} {percent(c['failure_rate'])}"
-                  f"  [{percent(lo)}, {percent(hi)}]")
+                  f"  [{percent(lo)}, {percent(hi)}]  {c['detected']:6d}")
     print("\nDoes the failure rate differ between workloads? (chi-square, per unit)")
     for u, d in sorted(s["units"].items()):
         t = d["workload_test"]

@@ -62,3 +62,12 @@ def test_workload_test_gives_up_when_nothing_failed():
 def test_workload_test_needs_two_workloads():
     rows = frame([("pc", "w1", "sdc"), ("pc", "w1", "masked")])
     assert workload_test(rows) is None
+
+
+def test_several_variants_are_kept_apart():
+    rows = pd.DataFrame([("h0", "pc", "w1", "sdc"), ("h0", "pc", "w1", "masked"),
+                         ("h1", "pc", "w1", "masked"), ("h1", "pc", "w1", "detected")],
+                        columns=["variant", "unit", "workload", "outcome"])
+    s = summarise(rows)
+    assert s["variants"]["h0"]["units"]["pc"]["all_workloads"]["failures"] == 1
+    assert s["variants"]["h1"]["units"]["pc"]["all_workloads"]["detected"] == 1

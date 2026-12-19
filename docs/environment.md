@@ -15,8 +15,19 @@ Chip: Apple M5, 10 cores
 PicoRV32 upstream commit: ef203c2b0a3fb793280f5114941416c425c5b461
 ```
 
+## LibreLane (installed 2026-12-12, approved by Boniface the same day)
+- LibreLane **3.0.17**, from nixpkgs (prebuilt binaries from cache.nixos.org, nothing compiled),
+  pinned to the snapshot `nixpkgs-27.05pre1139721.aa994752b268`:
+  `nix --extra-experimental-features 'nix-command flakes' build 'https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1139721.aa994752b268/nixexprs.tar.zst#librelane' -o ~/eda/librelane-3.0.17`
+  Binary: `~/eda/librelane-3.0.17/bin/librelane`. Bundles OpenROAD 26Q3 and the rest of the flow.
+- Why not LibreLane's own flake: its build from source failed on 12 Dec (hash mismatch of the
+  yosys-slang source snapshot, an upstream reproducibility problem), and its FOSSi binary cache is
+  ignored here because this user is not a trusted Nix user (enabling it needs sudo).
+- SKY130 PDK: downloaded by LibreLane (ciel) into `~/.ciel`, open_pdks commit
+  8afc8346a57fe1ab7934ba5a6056ea8b43078e71 (librelane/pdk_hashes.yaml at 3.0.17).
+
 ## Not found on 2026-10-08 (to fix)
-- LibreLane: NOT installed (re-checked 2026-10-08). Shell history shows
+- LibreLane: NOT installed (re-checked 2026-10-08; installed 2026-12-12, see above). Shell history shows
   `python3 -m pip install --upgrade librelane`, but no Python has the package: Homebrew
   Python 3.14 is EXTERNALLY-MANAGED (PEP 668), so a global pip install is refused. The Nix
   store (71 entries) has no LibreLane, OpenROAD, Magic or KLayout; only the nixpkgs recipe

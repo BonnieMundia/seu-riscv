@@ -1,0 +1,39 @@
+{
+ "runs": 20000,
+ "not_injected": 0,
+ "units": {
+  "pc": {
+   "all_workloads": {
+    "runs": 20000,
+    "masked": 10853,
+    "sdc": 818,
+    "crash": 8036,
+    "hang": 293,
+    "detected": 0,
+    "failures": 9147,
+    "failure_rate": 0.45735,
+    "ci95": [
+     0.45045458525052695,
+     0.46426179542505874
+    ]
+   },
+   "workloads": {
+    "w2_qsort": {
+     "runs": 20000,
+     "masked": 10853,
+     "sdc": 818,
+     "crash": 8036,
+     "hang": 293,
+     "detected": 0,
+     "failures": 9147,
+     "failure_rate": 0.45735,
+     "ci95": [
+      0.45045458525052695,
+      0.46426179542505874
+     ]
+    }
+   },
+   "workload_test": null
+  }
+ }
+}

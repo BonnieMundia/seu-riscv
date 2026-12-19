@@ -17,6 +17,9 @@
 #   make campaign EXP=x   run studies/$(STUDY)/experiments/x.yaml (> 1,000 runs: add CONFIRM=1)
 #   make variant-diff     show what make_core.py changed in PicoRV32 for VARIANT (h1-h4)
 #   make cells            Yosys cell + flip-flop counts of VARIANT (technology-independent cost)
+#   make verdicts         judge the E1 and E2/E3 hypotheses from the raw campaign CSVs
+#   make figures          all paper figures (studies/seu/paper/figures/)
+#   make synth [RUN=1]    SKY130 netlist of VARIANT (+ LibreLane place & route with RUN=1)
 #   make clean            remove build outputs
 #   (check = golden, kept as an alias)
 # Choose the study with STUDY=seu|hdc (default seu), the program with PROG=<name> (default hello),
@@ -65,7 +68,7 @@ MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts
 all: sim
 
 sw: $(HEX)
@@ -164,8 +167,18 @@ rates:
 cells: $(RTL)
 	$(PYTHON) platform/synth/cells.py --variant $(VARIANT) --out studies/$(STUDY)/results/cells_$(VARIANT).json $(RTL)
 
-figures synth:
-	@echo "make $@: not implemented yet (see docs/platform.md)"; exit 1
+# SEU analysis: hypothesis verdicts (E1; E2 + E3) and all paper figures, from results only.
+verdicts:
+	$(PYTHON) studies/seu/analysis/check_hypotheses.py
+	$(PYTHON) studies/seu/analysis/check_e2e3.py
+
+figures:
+	$(PYTHON) studies/seu/analysis/figures.py
+
+# SKY130: map the core to sky130_fd_sc_hd with our own Yosys run (keeps TMR copies apart), then
+# LibreLane (floorplan, place, CTS, route, STA, power). Needs LibreLane: ask Boniface before running.
+synth: $(RTL)
+	$(PYTHON) platform/synth/sky130.py --variant $(VARIANT) $(if $(RUN),--run) $(RTL)
 
 clean:
 	rm -rf obj_dir obj_dir_* build tb_soc.vcd \
