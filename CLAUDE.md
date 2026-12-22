@@ -102,7 +102,7 @@ dump golden vs faulty → JSON) · viz/ is a Swift package, one library target p
 - G2 Fri 27 Nov: injector in platform/fi works; E1 done. E1 run 6 Nov (37,380 runs, hypotheses checked);
   **signed off by Boniface 7 Nov**.
 - G3 Fri 18 Dec: H1–H5, E2, E3, LibreLane numbers. All produced by 22 Dec (slipped 4 days);
-  **awaiting Boniface's review**. G4 Fri 1 Jan 2027: figures, paper
+  **signed off by Boniface 22 Dec**. G4 Fri 1 Jan 2027: figures, paper
   draft, README, demo (4–8 Jan buffer). HDC timeline: studies/hdc/docs/PLAN.md.
 - If Boniface reports < ~12 h/week: drop E4 and H5 full synthesis first, then HDC RQ4.
 

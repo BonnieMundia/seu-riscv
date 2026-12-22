@@ -38,3 +38,4 @@ Format per entry: done · numbers · blockers · next.
 - 2026-12-19 E2 complete (230,496 runs), verdicts written; figures/tables regenerated; LibreLane smoke-test failure diagnosed (max wire length 0) and fixed; H0 through LibreLane with clean signoff; H1–H5 running; docs/learning/phase7.md.
 - 2026-12-22 H5 layout was killed when the 19 Dec session ended; restarted detached, with platform/synth/progress.py as a live progress bar. Timing, power and fig 5 errors found and corrected before anything was committed (decisions.md).
 - 2026-12-22 H5 layout done, all six variants clean at signoff; tables, figures, paper draft, README and phase 7 complete. E2 integrity: 230,496 unique runs, 96 cells of 2,401. Tests: fi-test 65, stats + make_core 23, gate1 pass. G3 awaits Boniface's review.
+- 2026-12-22 Gate 3 signed off by Boniface (at commit 86b5242). E2/E3 hypotheses were committed before the runs but shown to Boniface only afterwards, with the verdicts.

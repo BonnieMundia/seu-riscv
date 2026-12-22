@@ -12,8 +12,8 @@ reliability gained per unit of area, power and clock speed on SkyWater 130 nm. E
 is simulation only, built with open-source tools (Verilator, Yosys, LibreLane, cocotb).
 
 ## Status
-Gates 1 and 2 are signed off. Gate 3 (hardened variants, comparison campaign, SKY130 layouts) has
-results and awaits review. The paper is a draft: `studies/seu/paper/paper.md`.
+Gates 1 to 3 are signed off (baseline campaign, hardened variants, comparison campaign, SKY130
+layouts). Gate 4 is in progress: the paper is a draft, `studies/seu/paper/paper.md`.
 
 ## Main results (simulation; 95% intervals in the paper and `studies/seu/paper/tables.md`)
 - The control state and program counter fail most often per flipped bit, but the register file
