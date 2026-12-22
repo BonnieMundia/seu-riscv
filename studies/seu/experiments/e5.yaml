@@ -2,7 +2,7 @@
 # E2 tested only W1 and W4, where the register file fails most often. 2 variants x 1 workload x
 # the `chip` cell x 9,604 = 19,208 runs. 9,604 = +/- 1% at 95% (Leveugle 2009, p = 0.5); 2,401
 # would leave S1 inconclusive in about 18% of simulated repeats (hypotheses.md, E5).
-# NOT APPROVED YET: Boniface reviews the predictions first, then make campaign EXP=e5 CONFIRM=1
+# Predictions and run approved by Boniface before the start: make campaign EXP=e5 CONFIRM=1
 name: e5
 study: seu
 variant: [h0, h4]

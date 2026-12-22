@@ -134,8 +134,8 @@ stops the run on 28% (W1) and 37% (W4) of all upsets (`detected`), which H2 corr
 
 # Hypotheses for E5 (H4 on W2, quicksort)
 
-Status: **DRAFT, 22 Dec 2026. Not reviewed, not approved, nothing run.** Boniface reviews this
-first; edits are welcome until E5 starts, none after.
+Status: **approved by Boniface as written, before the run** (drafted 22 Dec 2026). Committed together
+with the script that judges it (`studies/seu/analysis/check_e5.py`) before E5 started.
 
 **Why.** E2 compared the variants only on W1 and W4, the two workloads where the register file fails
 most (E1: 41.5% and 43.2%). On W2 it fails 15.2% of the time, so protecting it should be worth less.

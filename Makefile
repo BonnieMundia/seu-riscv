@@ -178,6 +178,7 @@ cells: $(RTL)
 verdicts:
 	$(PYTHON) studies/seu/analysis/check_hypotheses.py
 	$(PYTHON) studies/seu/analysis/check_e2e3.py
+	$(PYTHON) studies/seu/analysis/check_e5.py
 
 figures:
 	$(PYTHON) studies/seu/analysis/figures.py
