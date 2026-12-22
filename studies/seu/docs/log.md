@@ -40,3 +40,4 @@ Format per entry: done · numbers · blockers · next.
 - 2026-12-22 H5 layout done, all six variants clean at signoff; tables, figures, paper draft, README and phase 7 complete. E2 integrity: 230,496 unique runs, 96 cells of 2,401. Tests: fi-test 65, stats + make_core 23, gate1 pass. G3 awaits Boniface's review.
 - 2026-12-22 Gate 3 signed off by Boniface (at commit 86b5242). E2/E3 hypotheses were committed before the runs but shown to Boniface only afterwards, with the verdicts.
 - 2026-12-22 make demo built and tested; E5 predictions drafted for review; docs/learning/phase8.md.
+- 2026-12-22 E5 run (19,208 runs, 28 s, commit 61f132b): S1-S3 supported, S4 not (rule ignored E1's uncertainty; verdict kept). H4 leaves 0.159 [0.133, 0.191] on W2. Paper, README and tables updated: benefit 84-93% depending on the program.

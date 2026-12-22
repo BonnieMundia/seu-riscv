@@ -167,3 +167,31 @@ programs like W2.
 
 **Sample size.** Simulating the experiment 4,000 times with the calculated rates, S1 came out clearly
 in 82% of repeats with 2,401 runs per cell, 98.9% with 5,000 and more than 99.9% with 9,604.
+
+## Verdicts (E5)
+
+From `studies/seu/analysis/check_e5.py` (numbers: `studies/seu/results/e5_hypotheses.json`). 19,208 runs at
+commit 61f132b, which contains the approved predictions and the judging script.
+
+| | Failures / runs | Chip rate, % [95%] | Weight [95%] |
+|---|---|---|---|
+| H0 | 1,553 / 9,604 | 16.17 [15.45, 16.92] | 253.4 [242.1, 265.1] |
+| H4 | 199 / 9,604 | 2.07 [1.81, 2.38] | 40.4 [35.2, 46.3] |
+
+H4/H0 = **0.159 [0.133, 0.191]** (calculated beforehand: 0.195).
+
+| # | Verdict | Evidence |
+|---|---|---|
+| S1 | Supported | Lower limit 0.133 is above E2's upper limits 0.119 (W1) and 0.104 (W4). |
+| S2 | Supported | Upper limit 0.191 is below 0.30. |
+| S3 | Supported | H4's weight [35.2, 46.3] overlaps W1's [32.2, 55.1] and W4's [30.1, 52.4]. |
+| S4 | **Not supported** | 15.2% is just below E5's interval [15.45, 16.92]. |
+
+**About S4.** The rule was badly designed: it treated the 15.2% calculated from E1 as exact, but it has
+its own 95% uncertainty of about ±1.4 points (15.2% [13.8, 16.6]). A test using both uncertainties
+(exploratory, chosen after seeing the result) finds no significant difference (z = 1.24). The verdict
+stays "not supported", because that was the committed rule.
+
+**Conclusion.** H4 removes about 84% [81, 87] of the expected failures on W2, against 91% on W1 and 93%
+on W4. What H4 leaves is about the same absolute amount on all three programs; what changes is how much
+there was to remove. So the benefit depends on the program, as the study argues.

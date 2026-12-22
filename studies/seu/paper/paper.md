@@ -16,8 +16,9 @@ a failure), but the register file, 63% of the bits, dominates per chip, and its 
 changes with the program from 15% to 43%. In 230,496 further injections, SEC-DED on the register
 file cuts the expected failures per chip to 0.17 [0.14, 0.22] (matrix multiply) and 0.18 [0.14,
 0.22] (attitude filter) of the unprotected core for +18% cell area; adding TMR of the PC and
-control state cuts them to 0.09 [0.06, 0.12] and 0.07 [0.05, 0.10] for +28%. TMR of the PC and
-control state alone gives no measurable gain. Full TMR showed no failure in 38,416 injections, at
+control state cuts them to 0.09 [0.06, 0.12] and 0.07 [0.05, 0.10] for +28%. On
+quicksort, where the register file fails less often, the same variant leaves 0.16 [0.13, 0.19], so
+the benefit depends on the program. TMR of the PC and control state alone gives no measurable gain. Full TMR showed no failure in 38,416 injections, at
 2.95× the area. The practical lesson is to rank units by failure rate times size, on the intended
 workload, before choosing what to protect.
 
@@ -130,7 +131,7 @@ Weighting each unit by its size changes the ranking (Figure 2). The register fil
 1,567 fault sites and is the largest contributor to failures on every workload; the PC and control
 state together have 82 sites.
 
-### 3.2 RQ2: selective against full hardening (E2, 230,496 runs)
+### 3.2 RQ2: selective against full hardening (E2, 230,496 runs; E5, 19,208 runs)
 *(Tables 2–3, Figures 3–4.)* Each protection does its own job completely within this fault model: no
 flip in a protected unit caused a failure in any of the 2,401-run cells (upper limit 0.16% per cell).
 Unprotected units kept H0's rates.
@@ -151,6 +152,15 @@ in the core times the number of fault sites, relative to H0 (conservative 95% in
   area. The remaining failures come from the unprotected decoder, ALU and memory-interface registers.
 - **Full TMR** (H5) had no failure in 38,416 injections (at most 0.016 of H0's weight), at 2.95× the
   area and 3.06× the estimated power.
+
+**Does it hold on another program?** W1 and W4 are the workloads on which the register file fails most
+often, which favours H2 and H4. We therefore predicted from E1's per-unit rates, and then measured, H4 on
+W2 (quicksort; E5, Table 5, 9,604 runs per variant). H4 leaves 0.16 [0.13, 0.19] of H0's failure weight
+there, more than on W1 or W4, as predicted (calculated value 0.195). The absolute weight it leaves is
+similar on all three (40 to 42 fault-site equivalents); what differs is how much the unprotected core had
+to lose. One consistency check failed as committed: H0's chip rate on W2, 16.17% [15.45, 16.92], excludes
+the 15.2% calculated from E1. That rule ignored E1's own uncertainty (about ±1.4 points); with it, the
+two agree.
 
 All six layouts pass design-rule, layout-versus-schematic and antenna checks. All meet 40 MHz at the
 typical corner. At the slow corner (100 °C, 1.60 V) H0–H4 miss it and H5 meets it by only 0.05 ns, a
@@ -186,15 +196,15 @@ predicted that most per-bit intervals of the small campaign would be wider than 
 - **Five small workloads** with no operating system, interrupts or caches.
 - **Estimated cost.** One layout per variant, one clock target, default switching activity. Small
   area differences include placement noise, and speed was not ranked.
-- **E2 covers two workloads** (W1, W4), both with high register-file rates. On W2 or W3 the register
-  file matters less, so register-file protection would remove a smaller share of failures there.
+- **Few workloads per variant.** All variants were compared on W1 and W4 only; H0 and H4 also on W2. The
+  benefit on W3 and W5 is not measured.
 
 ## 5. Conclusion
 On this core, choosing what to protect by failure rate per flip would have picked the wrong unit. The
 control state and PC fail most often when hit, but protecting them alone gave no measurable benefit;
 the register file fails less often per flip but is most of the target. SEC-DED on the register file
-plus TMR on the PC and control state removed about 91% (W1) and 93% (W4) of the expected
-failures per chip for +28% cell area, against 2.95× for full TMR, which removes the rest. Because the
+plus TMR on the PC and control state removed about 91% (W1), 93% (W4) and 84% (W2) of the
+expected failures per chip for +28% cell area, against 2.95× for full TMR, which removes the rest. Because the
 register-file rate changed almost threefold between programs, the measurement should be repeated on
 the workload the processor will actually run. The next steps are to extend protection to the decoder,
 ALU and memory-interface registers, to estimate power from workload traces, and to compare maximum

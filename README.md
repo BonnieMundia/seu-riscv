@@ -20,7 +20,8 @@ layouts). Gate 4 is in progress: the paper is a draft, `studies/seu/paper/paper.
   causes most failures per chip because it holds 63% of the bits. Its failure rate depends strongly
   on the program (15% to 43%).
 - Error correction on the register file plus triplicated PC and control state (H4) removes about
-  91–93% of the expected failures on the two workloads tested. Triplicating the PC and control
+  91–93% of the expected failures on matrix multiply and the attitude filter, and 84% on
+  quicksort, where the register file matters less. Triplicating the PC and control
   state alone (H3) gives no measurable gain.
 - Full triplication (H5) had no failure in 38,416 injections.
 
