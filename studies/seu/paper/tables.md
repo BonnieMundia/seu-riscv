@@ -55,7 +55,7 @@ Weight = failure rate × fault sites (expected failures per unit time if every f
 | E1 | 1,068 | 47.0 [44.0, 50.0] | ±2.99 | 17 |
 | E3 | 20,000 | 45.7 [45.0, 46.4] | ±0.69 | 322 |
 
-Across the 62 PC bits (E3): chi-square = 12753, dof 61, p = 0.
+Across the 62 PC bits (E3): chi-square = 12753, dof 61, p < 1e-300.
 
 ### Table 5. H4 against H0 on three workloads (`chip` cell)
 

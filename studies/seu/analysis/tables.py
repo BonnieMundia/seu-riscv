@@ -102,7 +102,7 @@ def table_e3(e3):
             "| campaign | runs | failure % [95% Wilson] | half-width | runs per PC bit (median) |\n|---|---|---|---|---|\n"
             f"| E1 | {b['runs']:,} | {pct(b['failure_rate'], b['ci95'])} | ±{50*(b['ci95'][1]-b['ci95'][0]):.2f} | {q3['e1_runs_per_site_median']:.0f} |\n"
             f"| E3 | {a['runs']:,} | {pct(a['failure_rate'], a['ci95'])} | ±{50*(a['ci95'][1]-a['ci95'][0]):.2f} | {q3['e3_runs_per_site_median']:.0f} |\n\n"
-            f"Across the 62 PC bits (E3): chi-square = {q3['chi2']:.0f}, dof {q3['dof']}, p = {q3['p']:.2g}.\n")
+            f"Across the 62 PC bits (E3): chi-square = {q3['chi2']:.0f}, dof {q3['dof']}, p {'< 1e-300' if q3['p'] == 0 else format(q3['p'], '= .2g')}.\n")
 
 
 def table_e5(e2, e5):
