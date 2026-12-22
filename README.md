@@ -12,8 +12,8 @@ reliability gained against area and estimated power on SkyWater 130 nm. Everythi
 is simulation only, built with open-source tools (Verilator, Yosys, LibreLane, cocotb).
 
 ## Status
-Gates 1 to 3 are signed off (baseline campaign, hardened variants, comparison campaign, SKY130
-layouts). Gate 4 is in progress: the paper is a draft, `studies/seu/paper/paper.md`.
+All four gates are signed off: baseline campaign, hardened variants, comparison campaign, SKY130
+layouts, demo and paper draft (`studies/seu/paper/paper.md`, not yet submitted or peer reviewed).
 
 ## Main results (simulation; 95% intervals in the paper and `studies/seu/paper/tables.md`)
 - The control state and program counter fail most often per flipped bit, but the register file
