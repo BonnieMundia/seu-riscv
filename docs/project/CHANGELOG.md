@@ -22,7 +22,11 @@ Covers `361b4b9..2dd42c7`: Gates 3 and 4 built and signed off.
 **summary.md**
 - Rewritten around the answer (what to protect, what it costs), the H3 surprise, the check on a third program, and how far to trust it.
 
-**seu-riscv-deck.pptx**: not updated yet, still v2 (Gate 2).
+**seu-riscv-deck.pptx** (17 → 24 slides)
+- New: the answer up front; five protection variants; failures left (E2); area and power; third program (E5); RQ3 (E3); the four failed predictions; limits.
+- Updated: title, timeline (four gates done), RQ2 without clock speed, closing slide. The Gate 3 plan slide is gone.
+- Corrected: "the PC does not change with the program" is now "no change was detected".
+- `deck-src/build.js` reads the E2, E3, E5 and layout numbers from `studies/seu/paper/tables.md` and runs from any clone (usage in its first lines).
 
 ## v2 (7 Nov 2026) — repo at `361b4b9`
 Covers 11 new commits (`dbbaa48..361b4b9`): Gate 2 built, E1 run, Gate 2 signed off 7 Nov.

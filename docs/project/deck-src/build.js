@@ -3,7 +3,24 @@ const React = require("react");
 const RDS = require("react-dom/server");
 const sharp = require("sharp");
 const fa = require("react-icons/fa");
-const { applyTheme } = require("/root/.claude/skills/synced/34fe55d1-f887-464a-b6e7-a0a45788d3aa_e452b370-9093-4e99-93aa-3fe3cf2bf95c/pptx/scripts/apply_theme.js");
+// Run: NODE_PATH=<folder>/node_modules APPLY_THEME=<path to apply_theme.js> node docs/project/deck-src/build.js [out.pptx]
+// Needs pptxgenjs, react, react-dom, react-icons, sharp. apply_theme.js comes with Claude's pptx skill.
+const { applyTheme } = require(process.env.APPLY_THEME);
+const fs = require("fs"), path = require("path");
+const REPO = path.resolve(__dirname, "../../..");
+
+// Results are read from the generated tables, never typed in.
+const TABLES = fs.readFileSync(path.join(REPO, "studies/seu/paper/tables.md"), "utf8");
+const table = (n) => TABLES.split("### Table " + n + ".")[1].split("\n### ")[0].split("\n")
+  .filter((l) => l.startsWith("|")).slice(2).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+const num = (c) => parseFloat(c.replace(/,/g, ""));
+const E2 = table(2), E3 = table(4), E5 = table(5);
+if (E2.length !== 6 || E3.length !== 2 || E5.length !== 3) throw new Error("tables.md has changed shape");
+const removed = E5.map((x) => Math.round(100 * (1 - num(x[4]))));       // W1, W4, W2
+const lo = Math.min(...removed), hi = Math.max(...removed);
+const times = (c) => parseFloat(c.match(/\(([\d.]+)×\)/)[1]);             // "124,574 (1.28×)" -> 1.28
+const extra = (c) => Math.round((times(c) - 1) * 100) + "%";
+const AREA = 8, POWER = 9;
 
 const HEX = {
   ink: "0F172A", navy: "13233F", white: "FFFFFF", light: "EEF2F7",
@@ -30,10 +47,10 @@ async function icon(Comp, color, px = 256) {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_16x9"; // 10 x 5.625
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-  pres.title = "seu-riscv project deck v1";
+  pres.title = "seu-riscv project deck v3";
   pres.author = "Boniface";
   const C = pres.SchemeColor;
-  const FOOT = "seu-riscv · deck v2 · repo state 7 Nov 2026 (commit 361b4b9)";
+  const FOOT = "seu-riscv · deck v3 · 22 Dec 2026 · simulation study";
 
   pres.defineSlideMaster({
     title: "DARK_TITLE",
@@ -75,10 +92,28 @@ async function icon(Comp, color, px = 256) {
   pres.addSection({ title: "Introduction" });
   let s = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "Introduction" });
   s.addText("When one bit goes wrong", { placeholder: "title" });
-  s.addText("Selective hardening of an open-source RISC-V core against radiation soft errors. Project status at Gate 2, 7 November 2026", { placeholder: "body" });
+  s.addText("Selective hardening of an open-source RISC-V core against radiation soft errors. Final results, December 2026", { placeholder: "body" });
   bitRow(s, 0.6, 0.55, 0.55, [0, 1, 1, 0, 1, 0, 0, 1], 5, true);
   txt(s, "Boniface · github.com/BonnieMundia/seu-riscv", { x: 0.6, y: 4.75, w: 8.8, h: 0.35, fontSize: 12, color: C.background2 });
-  s.addNotes("Title. The bit row shows the fault model: one stored bit flipped (amber). Status as of repo commit dbbaa48, 2 Nov 2026.");
+  s.addNotes("Title. The bit row shows the fault model: one stored bit flipped (amber). Covers the repo up to Gate 4 sign-off (commit 2dd42c7, 22 Dec 2026).");
+
+  // ---------- Answer ----------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Introduction" });
+  s.addText("Protect a few parts, remove most failures", { placeholder: "title" });
+  const ans = [
+    [lo + "–" + hi + "%", "of expected failures removed, depending on the program, by protecting the register file, PC and control state (H4)", C.accent2],
+    ["+" + extra(E2[4][AREA]), "cell area for that protection", C.accent1],
+    ["+" + extra(E2[5][AREA]), "cell area to triple the whole core instead (H5), with no failures seen", C.text2],
+  ];
+  ans.forEach(([n, d, col], i) => {
+    const x = 0.5 + i * 3.1;
+    card(s, x, 1.35, 2.8, 2.6, HEX.light, "answer " + i);
+    txt(s, n, { x: x + 0.25, y: 1.55, w: 2.45, h: 0.95, fontSize: 38, bold: true, color: col });
+    txt(s, d, { x: x + 0.25, y: 2.55, w: 2.3, h: 1.3, fontSize: 14, valign: "top" });
+  });
+  card(s, 0.5, 4.2, 9.0, 0.75, HEX.navy, "surprise strip");
+  txt(s, "The surprise: protecting only the most fragile parts gave no measurable gain", { x: 0.8, y: 4.2, w: 8.5, h: 0.75, fontSize: 16, bold: true, color: C.background1, valign: "middle" });
+  s.addNotes("Failure weight = failure rate x fault sites, relative to the unprotected core, on W1, W4 and W2. Intervals are on the later slides. Simulation only.");
 
   // ---------- 2 Problem ----------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Introduction" });
@@ -108,8 +143,8 @@ async function icon(Comp, color, px = 256) {
   s.addText("Three research questions", { placeholder: "title" });
   const rqs = [
     [fa.FaMapMarkedAlt, "RQ1 · Where it breaks", "Which units fail most per bit (register file, PC, control state, decoder, ALU registers, memory interface, counters), and does it change with the workload?", HEX.amber],
-    [fa.FaShieldAlt, "RQ2 · What fixes it cheaply", "Parity, SEC-DED and partial TMR against full TMR: failures removed versus area, power and clock speed on SkyWater 130 nm.", HEX.teal],
-    [fa.FaDice, "RQ3 · How many runs (optional)", "Is a 1,068-run campaign close enough to a 20,000-run one on the same unit?", HEX.slate],
+    [fa.FaShieldAlt, "RQ2 · What fixes it cheaply", "Parity, SEC-DED and partial TMR against full TMR: failures removed versus chip area and estimated power on SkyWater 130 nm.", HEX.teal],
+    [fa.FaDice, "RQ3 · How many runs", "Is a 1,068-run campaign close enough to a 20,000-run one on the same unit?", HEX.slate],
   ];
   for (let i = 0; i < 3; i++) {
     const [ic, h, d, col] = rqs[i];
@@ -122,31 +157,31 @@ async function icon(Comp, color, px = 256) {
   s.addNotes("RQs as listed in README.md and CLAUDE.md.");
 
   // ---------- 4 Timeline ----------
-  pres.addSection({ title: "Where we are" });
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Where we are" });
+  pres.addSection({ title: "Timeline" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Timeline" });
   s.addText("Twelve weeks, four gates", { placeholder: "title" });
-  s.addShape(pres.shapes.LINE, { x: 0.9, y: 2.6, w: 8.2, h: 0, line: { color: HEX.slate, width: 2 }, objectName: "timeline" });
+  s.addShape(pres.shapes.LINE, { x: 1.25, y: 2.6, w: 7.5, h: 0, line: { color: HEX.slate, width: 2 }, objectName: "timeline" });
   const gates = [
     ["Start", "12 Oct", "Toolchain, hello-world SoC", "done"],
     ["Gate 1", "Fri 6 Nov", "RTL matches golden model on W1–W5. Met 2 Nov", "done"],
     ["Gate 2", "Fri 27 Nov", "Fault injector + vulnerability map (E1). Met 6 Nov", "done"],
-    ["Gate 3", "Fri 18 Dec", "Protected variants H1–H5, E2, E3, chip area/power", "plan"],
-    ["Gate 4", "Fri 1 Jan", "Figures, paper draft, demo app, video", "plan"],
+    ["Gate 3", "Fri 18 Dec", "Protected variants, E2, E3, chip layouts. Signed off 22 Dec, 4 days late", "done"],
+    ["Gate 4", "Fri 1 Jan", "Paper draft, figures, E5, live demo. Signed off 22 Dec", "done"],
   ];
   for (let i = 0; i < gates.length; i++) {
     const [g, d, desc, st] = gates[i];
-    const cx = 0.9 + i * 2.05;
+    const cx = 1.25 + i * 1.875;
     const done = st === "done";
     const col = done ? HEX.teal : HEX.white;
     s.addShape(pres.shapes.OVAL, { x: cx - 0.25, y: 2.35, w: 0.5, h: 0.5, fill: { color: col }, line: { color: done ? HEX.teal : HEX.slate, width: 2 }, objectName: g + " node" });
     if (done) s.addImage({ data: await icon(fa.FaCheck, HEX.white), x: cx - 0.13, y: 2.47, w: 0.26, h: 0.26, altText: "done", objectName: g + " check" });
     txt(s, g, { x: cx - 0.8, y: 1.45, w: 1.6, h: 0.4, fontSize: 16, bold: true, align: "center" });
     txt(s, d, { x: cx - 0.8, y: 1.85, w: 1.6, h: 0.35, fontSize: 13, align: "center", color: C.accent3 });
-    txt(s, desc, { x: cx - 0.85, y: 3.05, w: 1.7, h: 1.2, fontSize: 12, align: "center", valign: "top", color: done ? C.text1 : C.accent3 });
+    txt(s, desc, { x: cx - 0.75, y: 3.05, w: 1.5, h: 1.25, fontSize: 12, align: "center", valign: "top", color: done ? C.text1 : C.accent3 });
   }
   card(s, 3.35, 4.35, 3.3, 0.55, HEX.amber, "here badge");
-  txt(s, "We are here: Gate 2 passed, 3 weeks early", { x: 3.35, y: 4.35, w: 3.3, h: 0.55, fontSize: 13, bold: true, align: "center", valign: "middle", color: C.text1 });
-  s.addNotes("Gate dates from the project guide and CLAUDE.md. Gate 1 criterion met Mon 2 Nov and signed off by Boniface the same day. Side project (HDC) runs 4 to 22 Jan 2027.");
+  txt(s, "All four gates signed off", { x: 3.35, y: 4.35, w: 3.3, h: 0.55, fontSize: 13, bold: true, align: "center", valign: "middle", color: C.text1 });
+  s.addNotes("Gate dates from the project guide and CLAUDE.md. Gate 1 criterion met Mon 2 Nov and signed off by Boniface the same day. Gates 3 and 4 were both signed off on 22 Dec. A demo app and video were in the first plan and were not built.");
 
   // ---------- 5 Test bench ----------
   pres.addSection({ title: "How it works" });
@@ -296,7 +331,7 @@ async function icon(Comp, color, px = 256) {
     txt(s, d, { x: x + 0.25, y: 3.4, w: 1.65, h: 1.4, fontSize: 12, valign: "top" });
     if (i < 3) s.addShape(pres.shapes.LINE, { x: x + 2.07, y: 1.85, w: 0.21, h: 0, line: { color: HEX.amber, width: 2.5, endArrowType: "triangle" }, objectName: "step arrow " + i });
   }
-  s.addNotes("platform/synth/list_ffs.py, studies/seu/targets/soc_h0.yaml, platform/fi/inject.cpp (Verilator + VPI), platform/fi/classify.py, platform/stats/rates.py. Each run takes about 0.01 s. Tests: make fi-test 29 passed, make stats-test 15 passed.");
+  s.addNotes("platform/synth/list_ffs.py, studies/seu/targets/soc_h0.yaml, platform/fi/inject.cpp (Verilator + VPI), platform/fi/classify.py, platform/stats/rates.py. Each run takes about 0.01 s. Tests at commit 2dd42c7: make fi-test 71 passed, make stats-test 16 passed.");
 
   // ---- G2-b: per-flip rates chart ----
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Gate 2 results" });
@@ -343,7 +378,7 @@ async function icon(Comp, color, px = 256) {
     hrows.push([{ text: u, options: { bold: true } }].concat(vals.map((v) => ({ text: v.toFixed(1) + "%", options: { align: "center", fill: { color: heat(v) }, color: v >= 50 ? HEX.white : HEX.ink, bold: v >= 50 } }))).concat([{ text: sig ? "yes" : u === "counters" ? "—" : "no", options: { align: "center", color: sig ? HEX.teal : HEX.slate, bold: sig } }]));
   });
   s.addTable(hrows, { x: 0.5, y: 1.2, w: 9.0, colW: [1.3, 1.25, 1.25, 1.25, 1.25, 1.25, 1.45], fontSize: 13, color: HEX.ink, fontFace: "Calibri", border: { type: "solid", pt: 0.75, color: HEX.white }, rowH: 0.4, valign: "middle", fill: { color: HEX.light } });
-  txt(s, "Failure rate per flip, 1,068 runs per cell. \"Workload effect\" = chi-square across workloads passes p < 0.05/7. The register file swings from 15% (sort) to 43% (flight control); the PC does not change with the program.", { x: 0.5, y: 4.45, w: 9.0, h: 0.6, fontSize: 12, color: C.accent3 });
+  txt(s, "Failure rate per flip, 1,068 runs per cell. \"Workload effect\" = chi-square across workloads passes p < 0.05/7. The register file swings from 15% (sort) to 43% (flight control); no change was detected for the PC.", { x: 0.5, y: 4.45, w: 9.0, h: 0.6, fontSize: 12, color: C.accent3 });
   s.addNotes("studies/seu/results/e1_rates.json and e1_hypotheses.json (workload_tests). p-values: control 5.1e-10, regfile 5.4e-76, memif 0.0036, alu 0.011, decoder 0.063, pc 0.58. A candidate explanation for the regfile swing (not yet measured): a register matters only while it holds a value that will be read later.");
 
   // ---- G2-d: two rankings ----
@@ -361,12 +396,12 @@ async function icon(Comp, color, px = 256) {
   s.addChart(pres.charts.BAR, [{ name: "per chip", labels: ["regfile", "pc", "decoder", "alu", "memif", "control"], values: [76.8, 7.5, 4.4, 4.2, 3.8, 3.3] }],
     Object.assign({ x: 5.2, y: 1.2, w: 4.3, h: 3.0 }, twoOpts("Per chip: share of all failures (rate × bits)", "0.0\"%\"", 100, [HEX.teal, HEX.navy, HEX.navy, HEX.navy, HEX.navy, HEX.amber])));
   card(s, 0.5, 4.35, 9.0, 0.65, HEX.navy, "takeaway strip");
-  txt(s, "Control is worst per bit (only 20 bits). The register file causes most failures overall (992 bits). Two targets, two fixes: H3 and H2.", { x: 0.75, y: 4.35, w: 8.6, h: 0.65, fontSize: 13, bold: true, color: C.background1, valign: "middle" });
+  txt(s, "Control is worst per bit (only 20 bits). The register file causes most failures overall (992 bits). Fragile is not the same as important.", { x: 0.75, y: 4.35, w: 8.6, h: 0.65, fontSize: 13, bold: true, color: C.background1, valign: "middle" });
   s.addNotes("Per-chip shares from e1_hypotheses.json exploratory.share_of_failures_per_chip (counters 0%). Exploratory, not predicted. Assumes every bit is equally likely to be hit; a real register file is often built differently, which the paper must state.");
 
   // ---- G2-e: hypotheses ----
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Gate 2 results" });
-  s.addText("Seven predictions, written before E1", { placeholder: "title" });
+  s.addText("Seven E1 predictions, all supported", { placeholder: "title" });
   const hyp = [
     ["H1", "Counters never fail", "0 of 5,340"],
     ["H2", "Control has the highest rate, every workload", "64.2% pooled"],
@@ -387,47 +422,148 @@ async function icon(Comp, color, px = 256) {
   card(s, 8.35, 1.2, 1.15, 3.05, HEX.light, "verdict card");
   txt(s, "7 / 7", { x: 8.35, y: 1.6, w: 1.15, h: 0.7, fontSize: 26, bold: true, align: "center", color: C.accent2 });
   txt(s, "supported", { x: 8.35, y: 2.3, w: 1.15, h: 0.35, fontSize: 12, align: "center" });
-  txt(s, "Honest caveat: not fully blind. About a dozen single flips and the 70-run smoke test were seen before the predictions were written. The paper will say so.", { x: 0.5, y: 4.35, w: 9.0, h: 0.6, fontSize: 12, italic: true, color: C.accent3 });
-  s.addNotes("studies/seu/docs/hypotheses.md (approved by Boniface 6 Nov before E1 ran) and results/e1_hypotheses.json. H5: bits 2-9 SDC 22.4%, crash 12.2%; bits 16-31 SDC 0 of 2,738, crash 47.8%.");
+  txt(s, "Honest caveat: not fully blind. About a dozen single flips and the 70-run smoke test were seen before the predictions were written. H1–H7 here are predictions, not the protection variants on the next slides.", { x: 0.5, y: 4.35, w: 9.0, h: 0.6, fontSize: 12, italic: true, color: C.accent3 });
+  s.addNotes("These H1-H7 are predictions, not the protection variants H1-H5 on the next slides. studies/seu/docs/hypotheses.md (approved by Boniface 6 Nov before E1 ran) and results/e1_hypotheses.json. H5: bits 2-9 SDC 22.4%, crash 12.2%; bits 16-31 SDC 0 of 2,738, crash 47.8%.");
 
-  // ---------- 11 Next ----------
-  pres.addSection({ title: "Next" });
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Next" });
-  s.addText("Next: test the protections", { placeholder: "title" });
-  txt(s, "PLANNED (Gate 3, Fri 18 Dec) · E1 done, everything else not started", { x: 0.5, y: 1.05, w: 9.0, h: 0.3, fontSize: 12, bold: true, color: C.accent1 });
-  card(s, 0.5, 1.5, 4.35, 3.4, HEX.light, "experiments card");
-  txt(s, "Experiments", { x: 0.75, y: 1.65, w: 3.9, h: 0.4, fontSize: 16, bold: true });
-  const ex = [
-    ["E1", "Done 6 Nov: 37,380 runs, the vulnerability map (Gate 2)"],
-    ["E2", "Protected variants on W1 and W4, 2,401 runs each (Gate 3)"],
-    ["E3", "PC unit on W2, 20,000 runs: are small campaigns enough? (Gate 3)"],
+  // ================= Protection section =================
+  const SEC = "Protection results";
+  pres.addSection({ title: SEC });
+  const slide = (title, sec) => { const q = pres.addSlide({ masterName: "CONTENT", sectionTitle: sec }); q.addText(title, { placeholder: "title" }); return q; };
+  const cell = (t, o) => ({ text: String(t), options: o || {} });
+  const TABLE = { fontSize: 12, color: HEX.ink, border: { type: "solid", pt: 0.5, color: "CBD5E1" }, align: "left", valign: "middle", fill: { color: HEX.white } };
+  const AXES = { dataLabelColor: HEX.ink, dataLabelFontFace: "+mn-lt", dataLabelFontSize: 11, catAxisLabelColor: HEX.ink, valAxisLabelColor: HEX.slate, catAxisLabelFontSize: 12, valAxisLabelFontSize: 10,
+    catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", titleFontSize: 13, titleColor: HEX.ink, titleFontFace: "+mn-lt", legendFontSize: 11, legendColor: HEX.ink, legendFontFace: "+mn-lt" };
+  const axes = (o) => Object.assign({}, AXES, { showValue: true, dataLabelPosition: "outEnd", valGridLine: { color: "E2E8F0", size: 0.5 }, catGridLine: { style: "none" }, showTitle: true, valAxisMinVal: 0 }, o);
+
+  // ---- variants ----
+  s = slide("Five ways to protect the processor", SEC);
+  const pv = [
+    [fa.FaSearch, "H1", "Parity", "One extra bit per register. Notices a bad register and stops."],
+    [fa.FaWrench, "H2", "SEC-DED code", "Seven extra bits per register. Corrects a bad bit on every read."],
+    [fa.FaVoteYea, "H3", "Partial TMR", "Three copies of the PC and control state, with a vote."],
+    [fa.FaPuzzlePiece, "H4", "H2 + H3", "Corrects the registers and votes on PC and control."],
+    [fa.FaClone, "H5", "Full TMR", "Three whole processors, with a vote on their outputs."],
   ];
-  ex.forEach(([id, d], i) => {
-    const y = 2.15 + i * 0.88;
-    txt(s, id, { x: 0.75, y, w: 0.5, h: 0.35, fontSize: 14, bold: true, color: C.accent1 });
-    txt(s, d, { x: 1.3, y, w: 3.4, h: 0.8, fontSize: 12, valign: "top" });
-  });
-  card(s, 5.15, 1.5, 4.35, 3.4, HEX.light, "variants card");
-  txt(s, "Protection variants", { x: 5.4, y: 1.65, w: 3.9, h: 0.4, fontSize: 16, bold: true });
-  const vars = [["H0", "None"], ["H1", "Parity"], ["H2", "SEC-DED"], ["H3", "TMR PC+ctrl"], ["H4", "H2 + H3"], ["H5", "Full TMR"]];
-  vars.forEach(([id, d], i) => {
-    const col = i % 2, row = Math.floor(i / 2);
-    const x = 5.4 + col * 2.0, y = 2.2 + row * 0.85;
-    card(s, x, y, 1.85, 0.7, HEX.white, id + " chip");
-    txt(s, id, { x: x + 0.12, y, w: 0.45, h: 0.7, fontSize: 14, bold: true, valign: "middle", color: C.text2 });
-    txt(s, d, { x: x + 0.55, y, w: 1.25, h: 0.7, fontSize: 12, valign: "middle" });
-  });
-  s.addNotes("Design from CLAUDE.md and docs/platform.md section 7. Sample sizes: Leveugle formula with p = 0.5 and 95% confidence gives 1,068 for ±3% and 2,401 for ±2%. Register file protections apply to the register file; H3 covers PC and control state. LibreLane (for area/power/fmax) is not installed yet.");
+  for (let i = 0; i < 5; i++) {
+    const [ic, id, h, d] = pv[i], x = 0.5 + i * 1.84;
+    card(s, x, 1.35, 1.66, 3.0, HEX.light, id + " card");
+    await circleIcon(s, ic, x + 0.43, 1.5, 0.8, id === "H4" ? HEX.teal : HEX.navy, HEX.white, id);
+    txt(s, id, { x: x + 0.1, y: 2.37, w: 1.46, h: 0.3, fontSize: 14, bold: true, align: "center", color: C.accent3 });
+    txt(s, h, { x: x + 0.05, y: 2.67, w: 1.56, h: 0.35, fontSize: 14, bold: true, align: "center" });
+    txt(s, d, { x: x + 0.12, y: 3.07, w: 1.42, h: 1.2, fontSize: 12, align: "center", valign: "top" });
+  }
+  txt(s, "Every variant gives the same outputs in the same number of cycles as the unprotected core (H0). Faults were also injected into the added parity bits, code bits and copies.", { x: 0.5, y: 4.5, w: 9.0, h: 0.5, fontSize: 12, color: C.accent3 });
+  s.addNotes("docs/learning/phase6.md, studies/seu/rtl/variants/. PicoRV32 itself is never edited. Voters and ECC decoders are pure logic, so this fault model never hits them.");
 
-  // ---------- 12 Close ----------
-  s = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "Next" });
-  s.addText("Gate 2 passed, three weeks early", { placeholder: "title" });
-  s.addText("Next step: the first protected variant (register-file parity, H1), then H2 to H5 and experiments E2 and E3. Gate 3 on Fri 18 Dec.", { placeholder: "body" });
+  // ---- failures left ----
+  s = slide("Covering the register file is what counts", SEC);
+  const vn = ["H0", "H1", "H2", "H3", "H4", "H5"];
+  s.addChart(pres.charts.BAR, [
+    { name: "W1 matmul", labels: vn.slice(1), values: E2.slice(1).map((x) => 100 * num(x[3])) },
+    { name: "W4 attitude", labels: vn.slice(1), values: E2.slice(1).map((x) => 100 * num(x[5])) },
+  ], axes({ x: 0.5, y: 1.2, w: 5.0, h: 3.8, barDir: "col", barGrouping: "clustered", chartColors: [HEX.navy, HEX.amber], dataLabelFormatCode: "0", valAxisLabelFormatCode: "0", valAxisMaxVal: 120, valAxisMajorUnit: 20,
+    showLegend: true, legendPos: "b", title: "Expected failures left (% of the unprotected core, H0)" }));
+  const shortCI = (c) => { const m = c.match(/([\d.]+) \[([\d.]+), ([\d.]+)\]/); return Math.round(m[1] * 100) + "% [" + Math.round(m[2] * 100) + ", " + Math.round(m[3] * 100) + "]"; };
+  s.addTable([[hd("% left"), hd("W1"), hd("W4")]].concat(E2.slice(1).map((x, i) => {
+    const o = () => (i === 3 ? { bold: true, color: HEX.teal } : {});
+    return [cell(vn[i + 1], o()), cell(shortCI(x[3]), o()), cell(shortCI(x[5]), o())];
+  })), Object.assign({}, TABLE, { x: 5.75, y: 1.3, w: 3.75, colW: [1.05, 1.35, 1.35], rowH: 0.36 }));
+  txt(s, "H3 protects the most fragile bits, but they are few: its intervals include 100%, so no gain was measured. Brackets: 95% intervals.", { x: 5.75, y: 3.7, w: 3.75, h: 0.65, fontSize: 12, valign: "top" });
+  txt(s, "H1 mostly stops the program instead of fixing it.", { x: 5.75, y: 4.5, w: 3.75, h: 0.45, fontSize: 12, valign: "top" });
+  s.addNotes("Experiment E2: 230,496 runs. Values from studies/seu/paper/tables.md, Table 2 (chip cell, 2,401 runs per variant and workload). Weight = failure rate x fault sites; ratio intervals are conservative. H1 stops the program on 28% (W1) and 37% (W4) of all upsets.");
+
+  // ---- cost ----
+  s = slide("H4 costs 28% more area, full TMR 195%".replace("28%", extra(E2[4][AREA])).replace("195%", extra(E2[5][AREA])), SEC);
+  s.addChart(pres.charts.BAR, [{ name: "Cell area", labels: vn, values: E2.map((x) => num(x[AREA]) / 1000) }],
+    axes({ x: 0.5, y: 1.2, w: 5.0, h: 3.8, barDir: "col", chartColors: [HEX.navy], dataLabelFormatCode: "0", valAxisLabelFormatCode: "0", valAxisMaxVal: 350, valAxisMajorUnit: 50, showLegend: false, title: "SKY130 cell area (thousand µm²)" }));
+  s.addTable([[hd("vs H0"), hd("Area"), hd("Power (estimate)")]].concat(E2.slice(1).map((x, i) => {
+    const o = () => (i === 3 ? { bold: true, color: HEX.teal } : {});
+    return [cell(vn[i + 1], o()), cell(times(x[AREA]).toFixed(2) + "×", o()), cell(times(x[POWER]).toFixed(2) + "×", o())];
+  })), Object.assign({}, TABLE, { x: 5.75, y: 1.3, w: 3.75, colW: [0.95, 1.2, 1.6], rowH: 0.36 }));
+  txt(s, "All six layouts were completed with open tools and have 0 signoff errors.", { x: 5.75, y: 3.65, w: 3.75, h: 0.5, fontSize: 12, valign: "top" });
+  txt(s, "Power is only indicative: it uses default activity, not a real program. No maximum clock speed is reported.", { x: 5.75, y: 4.25, w: 3.75, h: 0.7, fontSize: 12, valign: "top", color: C.accent3 });
+  s.addNotes("studies/seu/results/sky130_h0..h5.json, LibreLane 3.0.17, sky130_fd_sc_hd, 25 ns clock. Why no maximum clock: the worst path of H0-H4 includes an assumed 5 ns pin delay, and the tools stop optimising once 25 ns is met.");
+
+  // ---- third program ----
+  s = slide("It holds on a third program, with less gain", SEC);
+  s.addChart(pres.charts.BAR, [
+    { name: "H0 (no protection)", labels: ["W1 matmul", "W4 attitude", "W2 qsort"], values: E5.map((x) => num(x[2])) },
+    { name: "H4", labels: ["W1 matmul", "W4 attitude", "W2 qsort"], values: E5.map((x) => num(x[3])) },
+  ], axes({ x: 0.5, y: 1.2, w: 5.6, h: 3.8, barDir: "col", barGrouping: "clustered", chartColors: [HEX.slate, HEX.teal], dataLabelFormatCode: "0", valAxisLabelFormatCode: "0", valAxisMaxVal: 600, valAxisMajorUnit: 100, showLegend: true, legendPos: "b", title: "Failure weight (rate × fault sites)" }));
+  ["W1", "W4", "W2"].forEach((w, i) => {
+    const y = 1.3 + i * 0.82, m = E5[i][4].match(/\[([\d.]+), ([\d.]+)\]/);
+    card(s, 6.4, y, 3.1, 0.7, HEX.light, w + " card");
+    txt(s, w, { x: 6.55, y, w: 0.5, h: 0.7, fontSize: 14, bold: true, valign: "middle", color: C.text2 });
+    txt(s, removed[i] + "%", { x: 7.05, y, w: 0.85, h: 0.7, fontSize: 24, bold: true, valign: "middle", color: C.accent2 });
+    txt(s, "removed [" + Math.round(100 * (1 - m[2])) + ", " + Math.round(100 * (1 - m[1])) + "]", { x: 7.95, y, w: 1.5, h: 0.7, fontSize: 12, valign: "middle" });
+  });
+  txt(s, "W1 and W4 suit H4 best, so sorting (W2) was added as a harder check. H4 leaves about the same amount each time; sorting simply had less to lose.", { x: 6.4, y: 3.85, w: 3.1, h: 1.1, fontSize: 12, valign: "top" });
+  s.addNotes("Experiment E5: H0 and H4 on W2, 9,604 runs each (19,208 in all), predictions approved by Boniface before the run. Table 5 of studies/seu/paper/tables.md. 95% intervals, conservative ends.");
+
+  // ================= Trust section =================
+  pres.addSection({ title: "How far to trust it" });
+  const TR = "How far to trust it";
+  // ---- RQ3 ----
+  s = slide("Small campaigns find weak units, not weak bits", TR);
+  [["1,068 runs", E3[0], HEX.light, false], ["20,000 runs", E3[1], HEX.navy, true]].forEach(([h, x, fill, dark], i) => {
+    const X = 0.5 + i * 4.65, m = x[2].match(/([\d.]+) \[([\d.]+), ([\d.]+)\]/), fg = dark ? C.background1 : C.text1;
+    card(s, X, 1.3, 4.35, 2.2, fill, h);
+    txt(s, h, { x: X + 0.3, y: 1.45, w: 3.8, h: 0.4, fontSize: 16, bold: true, color: fg });
+    txt(s, m[1] + "%", { x: X + 0.3, y: 1.85, w: 3.8, h: 0.8, fontSize: 40, bold: true, color: C.accent1 });
+    txt(s, "PC failure rate on sorting, 95% interval " + m[2] + " to " + m[3] + "%. About " + x[4] + " runs per bit.", { x: X + 0.3, y: 2.7, w: 3.8, h: 0.65, fontSize: 13, color: fg, valign: "top" });
+  });
+  txt(s, "Both agree. The small campaign is enough to separate the most fragile units.", { x: 0.5, y: 3.75, w: 9.0, h: 0.4, fontSize: 15, bold: true });
+  txt(s, "Only the large one shows single bits: most bits of the next-instruction address (bits 9 and up) fail about 91% of the time, while bits of the current address fail about 6%, except one.", { x: 0.5, y: 4.2, w: 9.0, h: 0.7, fontSize: 13, valign: "top" });
+  s.addNotes("Experiment E3, RQ3. Table 4 of studies/seu/paper/tables.md. reg_next_pc bits 9 and up about 91%; reg_pc about 6%, except bit 1 at 60%.");
+
+  // ---- predictions ----
+  s = slide("Four of 22 predictions failed, all reported", TR);
+  const miss = [
+    ["P1", "Parity alarms outnumber the failures of the unprotected core", "True on W4, not measurable on W1"],
+    ["P7", "The variants fall in a fixed order of failures", "H0 and H3 are not separated; on W1 neither are H1 and H4"],
+    ["Q3", "Most single-bit intervals of the small campaign are too wide to use", "Only 23 of 62 were wider than ±15 points"],
+    ["S4", "The unprotected rate on W2 matches the value calculated from E1", "It did not, but the rule ignored E1's own uncertainty"],
+  ];
+  const bad = await icon(fa.FaTimesCircle, HEX.red);
+  miss.forEach(([id, d, ev], i) => {
+    const y = 1.25 + i * 0.72;
+    card(s, 0.5, y, 9.0, 0.6, HEX.light, id + " row");
+    s.addImage({ data: bad, x: 0.65, y: y + 0.16, w: 0.28, h: 0.28, altText: "not supported", objectName: id + " cross" });
+    txt(s, id, { x: 1.05, y, w: 0.45, h: 0.6, fontSize: 14, bold: true, valign: "middle", color: C.text2 });
+    txt(s, d, { x: 1.55, y, w: 3.95, h: 0.6, fontSize: 12, valign: "middle" });
+    txt(s, ev, { x: 5.7, y, w: 3.65, h: 0.6, fontSize: 12, bold: true, valign: "middle" });
+  });
+  txt(s, "All 22 were committed before their runs. Boniface approved those for E1 and E5 beforehand, but saw those for E2 and E3 only afterwards.", { x: 0.5, y: 4.3, w: 9.0, h: 0.6, fontSize: 13, italic: true, color: C.accent3 });
+  s.addNotes("studies/seu/docs/hypotheses.md. E1: 7 of 7 supported. E2: 6 of 8. E3: 2 of 3. E5: 3 of 4.");
+
+  // ---- limits ----
+  s = slide("What this study does not show", TR);
+  const lim = [
+    [fa.FaDesktop, "Simulation only", "No chip was made and nothing was irradiated."],
+    [fa.FaMemory, "Memory assumed safe", "The 64 KB RAM is taken as protected and was never hit."],
+    [fa.FaDotCircle, "One bit at a time", "Every bit is assumed equally likely to flip; no double flips."],
+    [fa.FaTasks, "Two or three programs", "Variants ran on W1 and W4, and H4 also on W2. Not on W3 or W5."],
+    [fa.FaRulerCombined, "One layout each", "One clock target per variant, and rough power estimates."],
+    [fa.FaBook, "The idea is not new", "Selective hardening is established. New here is this combined, repeatable measurement."],
+  ];
+  for (let i = 0; i < 6; i++) {
+    const [ic, h, d] = lim[i], x = 0.5 + (i % 3) * 3.1, y = 1.3 + Math.floor(i / 3) * 1.88;
+    card(s, x, y, 2.8, 1.7, HEX.light, "limit " + i);
+    await circleIcon(s, ic, x + 0.2, y + 0.17, 0.45, HEX.navy, HEX.amber, "limit" + i);
+    txt(s, h, { x: x + 0.75, y: y + 0.17, w: 1.95, h: 0.45, fontSize: 14, bold: true, valign: "middle" });
+    txt(s, d, { x: x + 0.2, y: y + 0.75, w: 2.4, h: 0.85, fontSize: 12, valign: "top" });
+  }
+  s.addNotes("Section 5 (threats to validity) and section 2 (related work) of studies/seu/paper/paper.md. Closest earlier work: Maniatakos and Makris 2010, CLEAR (Cheng et al. 2018), Dijks et al. 2026.");
+
+  // ---------- Close ----------
+  s = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: TR });
+  s.addText("Measure first, then protect what matters", { placeholder: "title" });
+  s.addText("307,084 fault injections, six chip layouts, one laptop, open tools only. The paper is a draft; the next step is to submit it.", { placeholder: "body" });
   bitRow(s, 0.6, 0.55, 0.55, [0, 1, 1, 0, 1, 0, 0, 1], 5, true);
-  txt(s, "github.com/BonnieMundia/seu-riscv", { x: 0.6, y: 4.75, w: 8.8, h: 0.35, fontSize: 12, color: C.background2 });
-  s.addNotes("The flipped bit is back: from now on the project breaks the processor on purpose.");
+  txt(s, "See it live: make demo · github.com/BonnieMundia/seu-riscv", { x: 0.6, y: 4.75, w: 8.8, h: 0.35, fontSize: 12, color: C.background2 });
+  s.addNotes("make demo runs the same bit flip in H0, H1, H2 and H5: wrong answer, caught, corrected, outvoted. Runs: E1 37,380 + E2 230,496 + E3 20,000 + E5 19,208 = 307,084.");
 
-  const out = "/tmp/claude-0/deck/seu-riscv-deck.pptx";
+  const out = process.argv[2] || path.join(REPO, "docs/project/seu-riscv-deck.pptx");
   await pres.writeFile({ fileName: out });
   await applyTheme(out, THEME);
   console.log("written", out);
