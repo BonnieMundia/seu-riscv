@@ -50,7 +50,8 @@ code first and review it; (6) experiments on `play/*` branches or undone with `g
 - Verilator 5.052, Icarus 13, Yosys 0.69, RISC-V GCC 16.1 (`riscv64-unknown-elf-`,
   `-march=rv32i -mabi=ilp32`), cocotb 2.1. Versions: docs/environment.md.
 - Python venv `~/.venv` (to be pinned in platform/requirements.lock). Upstream clones:
-  `~/picorv32`, `~/faultergeist`. LibreLane NOT installed yet (needed by Gate 3).
+  `~/picorv32`, `~/faultergeist`. LibreLane 3.0.17 at
+  `~/eda/librelane-3.0.17` (nixpkgs build), SKY130 PDK in `~/.ciel` (docs/environment.md).
 
 ## Repo layout (since 2 Nov 2026; plan + rationale in docs/platform.md)
 - platform/rtl/picorv32/ (upstream, COPYING, UPSTREAM_COMMIT) · platform/rtl/soc/ (soc.v,
@@ -100,7 +101,8 @@ dump golden vs faulty → JSON) · viz/ is a Swift package, one library target p
 - Platform migration: done 2 Nov (brought forward from 9 Nov).
 - G2 Fri 27 Nov: injector in platform/fi works; E1 done. E1 run 6 Nov (37,380 runs, hypotheses checked);
   **signed off by Boniface 7 Nov**.
-- G3 Fri 18 Dec: H1–H5, E2, E3, LibreLane numbers. G4 Fri 1 Jan 2027: figures, paper
+- G3 Fri 18 Dec: H1–H5, E2, E3, LibreLane numbers. All produced by 22 Dec (slipped 4 days);
+  **awaiting Boniface's review**. G4 Fri 1 Jan 2027: figures, paper
   draft, README, demo (4–8 Jan buffer). HDC timeline: studies/hdc/docs/PLAN.md.
 - If Boniface reports < ~12 h/week: drop E4 and H5 full synthesis first, then HDC RQ4.
 

@@ -12,25 +12,38 @@ reliability gained per unit of area, power and clock speed on SkyWater 130 nm. E
 is simulation only, built with open-source tools (Verilator, Yosys, LibreLane, cocotb).
 
 ## Status
-Gate 1 criterion met (2 Nov 2026): five workloads (W1–W5) run on PicoRV32 and match
-independent Python references, and the RTL matches a Python RV32I golden model
-instruction by instruction (cocotb lockstep), including a test covering all 37 RV32I
-instructions.
+Gates 1 and 2 are signed off. Gate 3 (hardened variants, comparison campaign, SKY130 layouts) has
+results and awaits review. The paper is a draft: `studies/seu/paper/paper.md`.
 
+## Main results (simulation; 95% intervals in the paper and `studies/seu/paper/tables.md`)
+- The control state and program counter fail most often per flipped bit, but the register file
+  causes most failures per chip because it holds 63% of the bits. Its failure rate depends strongly
+  on the program (15% to 43%).
+- Error correction on the register file plus triplicated PC and control state (H4) removes about
+  91–93% of the expected failures on the two workloads tested. Triplicating the PC and control
+  state alone (H3) gives no measurable gain.
+- Full triplication (H5) had no failure in 38,416 injections.
+
+![Failures left against cell area](studies/seu/paper/figures/fig3_e2_cost_benefit.png)
+
+## Try it
 ```sh
-make check          # run W1-W5, compare with Python references + cycle budget
-make lockstep       # RTL vs golden ISS, instruction by instruction
-make gate1          # both
-make sim PROG=name  # run one program (studies/seu/sw/name.c or platform/tests/sw/name.c)
+make gate1                      # golden outputs + instruction-by-instruction check
+make fi-test                    # injector and variant tests
+make smoke                      # 70 injections, a few seconds
+make figures                    # redraw the figures from the stored results
+make synth VARIANT=h4           # map a variant to SKY130 cells (add RUN=1 for the full layout)
 ```
+Tool versions and installation: `docs/environment.md`. Walkthroughs in plain language:
+`docs/learning/`.
 
 ## Layout
 A shared, core-agnostic platform plus two studies (details: `docs/platform.md`):
 
 - `platform/`: pinned PicoRV32 (`rtl/picorv32/`, untouched, ISC licence), SoC +
   testbench (`rtl/soc/`), C runtime (`sw/runtime/`), Python RV32I golden model
-  (`model/`), tests (`tests/`: golden checks, cocotb lockstep, test programs), and later
-  the fault injector (`fi/`), statistics, synthesis, visualiser and web export.
+  (`model/`), tests (`tests/`: golden checks, cocotb lockstep, test programs), fault injector
+  (`fi/`), statistics (`stats/`) and synthesis (`synth/`).
 - `studies/seu/`: this project's workloads, hardened variants, experiments, analysis,
   results and paper.
 - `studies/hdc/`: a second study on hyperdimensional computing (separate branch).
