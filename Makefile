@@ -19,6 +19,7 @@
 #   make cells            Yosys cell + flip-flop counts of VARIANT (technology-independent cost)
 #   make verdicts         judge the E1 and E2/E3 hypotheses from the raw campaign CSVs
 #   make demo             one register-bit flip in H0, H1, H2, H5, live (ARGS=--random)
+#   make paper-check      recompute the numbers in the paper's text from the results
 #   make figures          all paper figures (studies/seu/paper/figures/)
 #   make synth [RUN=1]    SKY130 netlist of VARIANT (+ LibreLane place & route with RUN=1)
 #   make clean            remove build outputs
@@ -69,7 +70,7 @@ MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check
 all: sim
 
 sw: $(HEX)
@@ -182,6 +183,11 @@ verdicts:
 
 figures:
 	$(PYTHON) studies/seu/analysis/figures.py
+
+# Paper: refresh its tables, recompute every number in its text, and test the checker itself.
+paper-check:
+	$(PYTHON) studies/seu/analysis/check_paper.py
+	$(PYTHON) -m pytest -q studies/seu/analysis
 
 # SKY130: map the core to sky130_fd_sc_hd with our own Yosys run (keeps TMR copies apart), then
 # LibreLane (floorplan, place, CTS, route, STA, power). Needs LibreLane: ask Boniface before running.
