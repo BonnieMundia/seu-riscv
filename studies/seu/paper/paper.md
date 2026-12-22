@@ -1,4 +1,4 @@
-# Workload-aware selective hardening of an open-source RISC-V core against single-event upsets: a fully open-source simulation study
+# Selective hardening of an open-source RISC-V core against single-event upsets: a reproducible, workload-by-workload study
 
 Boniface Mundia (github.com/BonnieMundia)
 

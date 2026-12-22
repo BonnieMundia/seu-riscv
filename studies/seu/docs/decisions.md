@@ -78,3 +78,4 @@ One line per decision: `YYYY-MM-DD — decision — reason`.
 - 2026-12-22 E5 drafted (H0 and H4 on W2, chip cell, 9,604 runs per cell): tests whether H4's benefit holds where the register file matters less. Not run; waits for Boniface's review of the predictions.
 - 2026-12-22 E5 predictions approved by Boniface as drafted, and the 19,208-run campaign approved. Judging script committed before the run.
 - 2026-12-22 Paper: related work added from verified abstracts (19 DOIs matched in Crossref); novelty claim limited to the combination, since selective hardening (Maniatakos 2010, CLEAR 2018) and workload dependence (Dijks 2026) are prior work. make paper-check recomputes every number in the text.
+- 2026-12-22 Paper title changed (Boniface's decision) to "Selective hardening of an open-source RISC-V core against single-event upsets: a reproducible, workload-by-workload study"; the old one was too close to Maniatakos and Makris 2010 (doi:10.1109/VTS.2010.5469589).

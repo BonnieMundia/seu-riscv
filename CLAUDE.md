@@ -1,8 +1,8 @@
 # CLAUDE.md — shared platform + two studies (SEU, HDC)
 
 Fully open-source SIMULATION study (no FPGA/hardware) of soft errors in RISC-V.
-- **Track SEU** (priority): "Workload-aware selective hardening of an open-source RISC-V
-  core against single-event upsets". Owned by Session SEU.
+- **Track SEU** (priority): "Selective hardening of an open-source RISC-V core against
+  single-event upsets: a reproducible, workload-by-workload study". Owned by Session SEU.
 - **Track HDC**: "Where is hyperdimensional computing actually vulnerable?" Owned by
   Session HDC. Its plan: studies/hdc/docs/PLAN.md.
 

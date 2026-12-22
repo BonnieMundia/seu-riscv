@@ -16,7 +16,8 @@ number it covers (296 when written), one at a time, and requires a complaint eac
 statements come from the abstracts of the cited papers, not their full text.
 
 ## Read these before you defend the paper
-1. Maniatakos and Makris 2010, doi:10.1109/VTS.2010.5469589. Its title is very close to ours. Ask: what do
+1. Maniatakos and Makris 2010, doi:10.1109/VTS.2010.5469589. Our first title was very close to theirs, so ours was
+   changed on 22 Dec 2026. Ask: what do
    they rank, how, and what do we measure that they do not?
 2. Cheng et al. (CLEAR) 2018, doi:10.1109/TCAD.2017.2752705. It explores far more techniques than we do.
 3. Dijks et al. 2026, doi:10.1109/TNS.2026.3760145. Real protons, a RISC-V softcore, four workloads. Their
