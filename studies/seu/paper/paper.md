@@ -7,9 +7,19 @@ DRAFT. Every number comes from a file in this repository. Tables: `tables.md` (g
 Rates are given with 95% Wilson intervals.
 
 ## Abstract
-
-*(to write last: one sentence each for the problem, the method, the three main results, and
-what a designer should take from them.)*
+Radiation can flip a stored bit in a processor (a single-event upset), and tripling the whole
+core is an effective but expensive defence. We measure, entirely with open-source tools and in
+simulation, which flip-flops of PicoRV32 (RV32I) cause failures on five small workloads, and
+compare five protected variants on failures removed and on SkyWater 130 nm area and power. Control
+state and the program counter are the most vulnerable bits per upset (64% and 47% of flips cause
+a failure), but the register file, 63% of the bits, dominates per chip, and its failure rate
+changes with the program from 15% to 43%. In 230,496 further injections, SEC-DED on the register
+file cuts the expected failures per chip to 0.17 [0.14, 0.22] (matrix multiply) and 0.18 [0.14,
+0.22] (attitude filter) of the unprotected core for +18% cell area; adding TMR of the PC and
+control state cuts them to 0.09 [0.06, 0.12] and 0.07 [0.05, 0.10] for +28%. TMR of the PC and
+control state alone gives no measurable gain. Full TMR showed no failure in 38,416 injections, at
+2.95× the area. The practical lesson is to rank units by failure rate times size, on the intended
+workload, before choosing what to protect.
 
 ## 1. Introduction
 
@@ -94,21 +104,72 @@ the identical TMR flip-flops back into one (we mark them `keep` after elaboratio
 removed the parity checker whose output went nowhere (the error flag is now a core output).
 
 ### 2.7 Cost
-Yosys generic synthesis of the core alone (cells and flip-flops), and SKY130 implementation
-with LibreLane 3.0.17 (sky130_fd_sc_hd, typical corner): our own Yosys run maps the core to
-standard cells with the `keep` rule, LibreLane then floorplans, places, routes, and reports
-area, power and timing.
+Yosys generic synthesis of the core alone (cells and flip-flops), and SKY130 layout with
+LibreLane 3.0.17 (sky130_fd_sc_hd): our own Yosys run maps the core to standard cells with the
+`keep` rule; LibreLane then floorplans (40% target utilisation), places, builds the clock tree,
+routes and checks the layout, all at a 25 ns clock (40 MHz). We report placed cell area without
+filler, power at the typical corner (25 °C, 1.80 V) with the tool's default switching activity, and
+setup slack. We do not report a maximum clock: the worst path of H0–H4 ends at a pin and
+contains an assumed 5 ns pin delay, and once the 25 ns target is met the tools stop optimising.
 
 ## 3. Results
 
 ### 3.1 RQ1: where the core breaks (E1, 37,380 runs)
-*(Table 1, Figures 1–2.)*
+*(Table 1, Figures 1–2.)* Per upset, the most vulnerable unit is the control state (64.2% [62.9,
+65.5] of flips cause a failure, all workloads together), then the PC (46.8% [45.4, 48.1]) and the
+register file (29.9% [28.7, 31.2]). The memory interface, decoder and ALU registers lie between 12%
+and 14%. The 128 cycle and instruction counter bits never caused a failure, because no workload
+reads them.
+
+The workload matters most where most of the bits are. The register-file rate ranges from 15.2%
+[13.1, 17.4] on W2 (quicksort) to 43.2% [40.2, 46.2] on W4 (attitude filter). The effect is also
+significant after Bonferroni correction for the control state and the memory interface, but not
+for the PC, decoder or ALU registers (Table 1).
+
+Weighting each unit by its size changes the ranking (Figure 2). The register file holds 992 of the
+1,567 fault sites and is the largest contributor to failures on every workload; the PC and control
+state together have 82 sites.
 
 ### 3.2 RQ2: selective against full hardening (E2, 230,496 runs)
-*(Tables 2–3, Figures 3–4.)*
+*(Tables 2–3, Figures 3–4.)* Each protection does its own job completely within this fault model: no
+flip in a protected unit caused a failure in any of the 2,401-run cells (upper limit 0.16% per cell).
+Unprotected units kept H0's rates.
+
+Per chip the variants differ widely. We compare failure weight, the failure rate of an upset anywhere
+in the core times the number of fault sites, relative to H0 (conservative 95% intervals):
+
+- **Register-file protection removes most failures.** H1 (parity) leaves 0.13 [0.10, 0.17] on W1
+  and 0.17 [0.14, 0.21] on W4, for +4% cell area; H2 (SEC-DED) leaves 0.17 [0.14, 0.22] and 0.18
+  [0.14, 0.22], for +18%. The two are not separated in failures, but differ in what the user sees:
+  H1 stops the program on 28% (W1) and 37% (W4) of all upsets and needs a restart mechanism; H2
+  corrects silently.
+- **Protecting the most vulnerable bits alone does not measurably help.** H3 (TMR on PC and control
+  state) leaves 0.90 [0.79, 1.02] on W1 and 0.94 [0.84, 1.06] on W4, for +10% area. We had predicted
+  a separable gain (P7); it was not supported. Those units have the highest rates per flip but only
+  about 8% of H0's failure weight on these workloads.
+- **Together they work.** H4 (= H2 + H3) leaves 0.09 [0.06, 0.12] and 0.07 [0.05, 0.10], for +28%
+  area. The remaining failures come from the unprotected decoder, ALU and memory-interface registers.
+- **Full TMR** (H5) had no failure in 38,416 injections (at most 0.016 of H0's weight), at 2.95× the
+  area and 3.06× the estimated power.
+
+All six layouts pass design-rule, layout-versus-schematic and antenna checks. All meet 40 MHz at the
+typical corner. At the slow corner (100 °C, 1.60 V) H0–H4 miss it and H5 meets it by only 0.05 ns, a
+difference we do not interpret (Section 2.7). Estimated power rises
+to 1.92× for H2 and 1.78× for H4, more than their area; the ECC logic is made of XOR gates, whose
+activity a default-activity estimate captures poorly, so we treat these power figures as indicative.
 
 ### 3.3 RQ3: sample size (E3, 20,000 runs)
-*(Table 4, Figure 5.)*
+*(Table 4, Figure 5.)* For the PC unit on W2, 20,000 runs give 45.73% [45.05, 46.43], inside the
+1,068-run estimate of 47.0% [44.0, 50.0]. The small campaign was enough to rank units; the large one
+narrows the half-width from 2.99 to 0.69 points.
+
+What the extra runs buy is resolution inside the unit. The 62 bits differ strongly (chi-square 12,753,
+61 degrees of freedom). Flips in `reg_next_pc`, from which the next fetch address is computed, fail
+about 91% of the time in bits 9 and up and 58% in bits 2–8; W2 is 496 bytes long, so only the lower
+bits can still point inside the program. Flips in `reg_pc`, which only some instructions read, fail
+about 6% of the time, except bit 1 (60%), which the core's alignment check examines. We had also
+predicted that most per-bit intervals of the small campaign would be wider than ±15 points; only 23 of
+62 were (Q3, not supported), because Wilson intervals are narrow near 0% and 100%.
 
 ## 4. Threats to validity
 - **RTL-level injection.** We flip flip-flops of the synthesised design but simulate the RTL. The
@@ -123,9 +184,21 @@ area, power and timing.
 - **Hypotheses not fully blind.** A few hand-picked flips and a smoke campaign were seen before
   E1's hypotheses; E1 results and the variant tests were seen before E2's.
 - **Five small workloads** with no operating system, interrupts or caches.
+- **Estimated cost.** One layout per variant, one clock target, default switching activity. Small
+  area differences include placement noise, and speed was not ranked.
+- **E2 covers two workloads** (W1, W4), both with high register-file rates. On W2 or W3 the register
+  file matters less, so register-file protection would remove a smaller share of failures there.
 
 ## 5. Conclusion
-*(to write after the results.)*
+On this core, choosing what to protect by failure rate per flip would have picked the wrong unit. The
+control state and PC fail most often when hit, but protecting them alone gave no measurable benefit;
+the register file fails less often per flip but is most of the target. SEC-DED on the register file
+plus TMR on the PC and control state removed about 91% (W1) and 93% (W4) of the expected
+failures per chip for +28% cell area, against 2.95× for full TMR, which removes the rest. Because the
+register-file rate changed almost threefold between programs, the measurement should be repeated on
+the workload the processor will actually run. The next steps are to extend protection to the decoder,
+ALU and memory-interface registers, to estimate power from workload traces, and to compare maximum
+clock rates at a tight timing target.
 
 ## References
 - R. Leveugle, A. Calvez, P. Maistri, P. Vanhauwaert, "Statistical fault injection: quantified

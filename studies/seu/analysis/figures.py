@@ -118,10 +118,15 @@ def fig5_e3_sites(e3):
     x3 = e3["e3"]
     ax.axhline(100 * x3["failure_rate"], color="#000000", lw=0.8,
                label=f"E3 whole unit {100*x3['failure_rate']:.1f}% (20,000 runs)")
-    ax.set_xticks([0, 30, 31, 61], ["reg_pc[1]", "[31]", "reg_next_pc[1]", "[31]"], fontsize=7)
+    ax.axvline(30.5, color="#999999", lw=0.6, ls=":")
+    # tick labels come from the sorted site names, so they cannot disagree with the points
+    regs = [n.rsplit("[", 1)[0] for n in names]
+    groups = list(dict.fromkeys(regs))
+    ax.set_xticks([regs.index(g) + (regs.count(g) - 1) / 2 for g in groups],
+                  [f"{g.replace('cpu.', '')} bits 1..31" for g in groups], fontsize=8)
     ax.set_ylabel("failure rate (%)")
     ax.set_title("E3: W2, PC unit, per flip-flop bit (about 320 runs each, 95% Wilson)")
-    ax.legend(frameon=False, fontsize=7, loc="lower right")
+    ax.legend(frameon=False, fontsize=7, loc="center right")
     save(fig, "fig5_e3_pc_bits")
 
 
@@ -134,12 +139,11 @@ def fig3_e2_cost_benefit(e2, cost, cost_label):
             x = cost[v] / cost["h0"]
             ax.errorbar(x, r["ratio"], yerr=[[r["ratio"] - r["ci95"][0]], [r["ci95"][1] - r["ratio"]]],
                         fmt="o", color=PAL[i], ms=5, capsize=2, label=VNAME[v])
-        ax.set_title(WL[w])
+        ax.set_title(f"{WL[w]} (95% conservative intervals)", fontsize=9)
         ax.set_xlabel(f"{cost_label} relative to H0")
         ax.axhline(1, color="#999999", lw=0.6)
     axes[0].set_ylabel("chip failure weight relative to H0\n(rate x fault sites; lower is better)")
     axes[1].legend(frameon=False, fontsize=7, loc="upper right")
-    fig.suptitle("E2: reliability gained against hardware added (95% conservative intervals)")
     save(fig, "fig3_e2_cost_benefit")
 
 
@@ -155,10 +159,9 @@ def fig4_e2_outcomes(e2):
             ax.bar(range(len(VARIANTS)), vals, bottom=bottom, color=OUTCOME_COL[o], label=o, linewidth=0)
             bottom = [b + x for b, x in zip(bottom, vals)]
         ax.set_xticks(range(len(VARIANTS)), [v.upper() for v in VARIANTS])
-        ax.set_title(WL[w])
+        ax.set_title(f"{WL[w]}: chip cell, 2,401 upsets per bar", fontsize=9)
     axes[0].set_ylabel("% of upsets (rest masked)")
     axes[1].legend(frameon=False, fontsize=7)
-    fig.suptitle("E2: what one upset anywhere in the core does, per variant (2,401 runs per bar)")
     save(fig, "fig4_e2_outcomes")
 
 
@@ -174,7 +177,7 @@ def main():
         fig4_e2_outcomes(e2)
         sky = {v: load(f"sky130_{v}.json") for v in VARIANTS}
         if all(sky.values()):
-            fig3_e2_cost_benefit(e2, {v: sky[v]["core_area_um2"] for v in VARIANTS}, "SKY130 core area")
+            fig3_e2_cost_benefit(e2, {v: sky[v]["core_area_um2"] for v in VARIANTS}, "SKY130 cell area")
         else:
             cells = {v: load(f"cells_{v}.json")["cells"] for v in VARIANTS}
             fig3_e2_cost_benefit(e2, cells, "Yosys generic cells")

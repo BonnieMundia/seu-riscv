@@ -97,3 +97,35 @@ E3: unit `pc`, workload W2, variant H0, 20,000 runs (RQ3: is 1,068 enough?).
 
 Not predicted: anything about cost (already measured), the size of P1's extra detections, and
 how E2's H0 cells compare with E1 (exploratory, RQ3).
+
+## Verdicts (E2 and E3, 19 Dec 2026)
+
+From `studies/seu/analysis/check_e2e3.py` (numbers: `studies/seu/results/e2_hypotheses.json`,
+`e3_hypotheses.json`). E2: 230,496 runs, started 12 Dec at commit 0072369, interrupted at
+207,296 runs when a session ended, resumed 19 Dec at commit d4d5a35 (no change to the injector,
+descriptors or RTL in between; same seeds; resume skips finished run ids). E3: 20,000 runs at 0072369.
+
+| # | Verdict | Evidence |
+|---|---|---|
+| P1 | **Not supported** (half holds) | regfile failures 0 of 2,401 on both W1 and W4 (holds). Detected above H0's failure rate: W4 yes, 57.4% [55.4, 59.4] vs 43.0% [41.0, 45.0]; **W1 no**, 43.9% [41.9, 45.8] overlaps 40.3% [38.4, 42.3]. |
+| P2 | Supported | H2 regfile: 0 failures, 0 detected, on both workloads |
+| P3 | Supported | H3 pc and control: 0 failures on both workloads |
+| P4 | Supported | H4 pc, control, regfile: 0 failures, regfile 0 detected |
+| P5 | Supported | H5: 0 failures in all 16 cells (38,416 runs; chip cell upper limit 0.16%) |
+| P6 | Supported | every unprotected unit's interval overlaps H0's, in every variant and workload |
+| P7 | **Not supported** | H0 > H3 not separated on either workload (W1 ratio 0.90 [0.79, 1.02], W4 0.94 [0.84, 1.06]); H1 > H4 not separated on W1. All other steps of the order hold. |
+| P8 | Supported | H4/H0: W1 0.086 [0.062, 0.119], W4 0.074 [0.053, 0.104], with 52 and 49 chip failures; H5/H0 upper limits 0.016 and 0.015 |
+| Q1 | Supported | E3 45.73% [45.05, 46.43] lies inside E1's 47.00% [44.03, 50.00] |
+| Q2 | Supported | half-width 0.69 points |
+| Q3 | **Not supported** (half holds) | bits differ: chi2 = 12,753, dof 61, p < 1e-300 (holds). But only 23 of 62 E1 per-bit intervals are wider than ±15 points, not most: many PC bits fail almost always or almost never, and Wilson intervals near 0% or 100% are narrow even at 17 runs. The reasoning was wrong, not the data. |
+
+What the contradictions mean:
+- **P7**: TMR on PC + control alone (H3) does not measurably reduce a chip's failures at this
+  sample size: those 84 flip-flops give under 10% of the failure weight on W1/W4. It only pays
+  together with register-file protection (H4). This strengthens, not weakens, the
+  workload-aware argument: protect what fails most per chip, not per flip.
+- **P1**: parity turns failures into detections, but how many *extra* (would-have-been-masked)
+  detections it adds depends on the workload: clearly on W4, not measurably on W1.
+
+Exploratory, not predicted: H1 and H2 give the same chip failure weight (overlapping), but H1
+stops the run on 28% (W1) and 37% (W4) of all upsets (`detected`), which H2 corrects silently.

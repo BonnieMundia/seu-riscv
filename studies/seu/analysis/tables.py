@@ -84,12 +84,12 @@ def cost_columns():
         vals[v] += [f"{cells[v]['cells']:,} ({cells[v]['cells']/cells['h0']['cells']:.2f}×)",
                     f"{cells[v]['flip_flops']:,}"]
     if all(sky.values()):
-        cols += ["SKY130 core area µm²", "power mW", "fmax MHz"]
+        cols += ["SKY130 cell area µm²", "power mW", "setup slack at 25 ns, tt / ss (ns)"]
         for v in VARIANTS:
             s, b = sky[v], sky["h0"]
             vals[v] += [f"{s['core_area_um2']:,.0f} ({s['core_area_um2']/b['core_area_um2']:.2f}×)",
                         f"{s['power_mw']:.2f} ({s['power_mw']/b['power_mw']:.2f}×)",
-                        f"{s['fmax_mhz']:.1f} ({s['fmax_mhz']/b['fmax_mhz']:.2f}×)"]
+                        f"{s['setup_slack_ns_tt']:+.2f} / {s['setup_slack_ns_ss']:+.2f}"]
     return {"cols": cols, "vals": vals}
 
 

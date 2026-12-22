@@ -66,3 +66,11 @@ One line per decision: `YYYY-MM-DD — decision — reason`.
 - 2026-12-12 — Cost, first look (Yosys generic gates, core only, `make cells`): H0 9,230 cells (1,565 FF) · H1 9,732 (1,596) · H2 11,368 (1,782) · H3 9,687 (1,738) · H4 11,951 (1,955) · H5 28,199 (4,695). Not area: SKY130 numbers come from LibreLane.
 - 2026-12-12 — E2 design: H0 added to H1–H5 (same sampling as the variants), cells = 7 units + `chip` (uniform over all fault sites, for the per-chip comparison of RQ2). Seed 20261212. Per-variant cell seeds add the variant name; h0's seed formula is unchanged, so E1 re-plans identically (checked: 37,380/37,380 rows).
 - 2026-12-12 — E3: pc on W2, H0, 20,000 runs, seed 20261213.
+- 2026-12-19 E2 resumed after an interruption at 207,296 runs (same seeds; resume skips finished ids); results identical in method to a single uninterrupted run.
+- 2026-12-19 E2/E3 verdicts: P2–P6, P8, Q1, Q2 supported; P1, P7, Q3 not supported (details and reasons in hypotheses.md). No hypothesis was changed after the data.
+- 2026-12-19 LibreLane: set DESIGN_REPAIR / GRT_DESIGN_REPAIR / CTS_CLK MAX_WIRE_LENGTH = 1000 um explicitly; the 0 default makes nixpkgs OpenROAD insert thousands of buffers (LibreLane's own smoke test fails the same way, DPL-0038 at 286%).
+- 2026-12-19 Figures: no suptitles (they overlapped panel titles); fig 5 marks the two PC registers with group labels.
+- 2026-12-22 No fmax reported. The first parser's fmax (1/(period − worst slack)) measured pin paths with LibreLane's assumed 5 ns I/O delay (seu_err in H1/H2/H4, mem_la_* in H0/H3), and flip-flop-to-flip-flop paths rank H1 faster than H0 (86 vs 76 MHz), i.e. placement noise at a 25 ns target that is already met. We report setup slack at 25 ns, tt and ss corners.
+- 2026-12-22 Power is read from the typical-corner power.rpt; metrics.json `power__total` belongs to another corner (H0 6.86 vs 5.82 mW).
+- 2026-12-22 TMR survives layout: H3 and H4 final netlists keep all three copies of each non-constant TMR bit (83 of 84; one constant bit removed in all three copies).
+- 2026-12-22 Fig 5 fix: the two PC registers' axis labels were swapped in the uncommitted draft (reg_next_pc is the one that fails ~91%); labels are now derived from the data.

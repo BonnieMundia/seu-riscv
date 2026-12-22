@@ -1,0 +1,1773 @@
+{
+ "fault_sites": {
+  "h0": 1567,
+  "h1": 1598,
+  "h2": 1784,
+  "h3": 1731,
+  "h4": 1948,
+  "h5": 4704
+ },
+ "cells": {
+  "h0/w1_matmul/alu": {
+   "runs": 2401,
+   "masked": 2138,
+   "sdc": 225,
+   "crash": 23,
+   "hang": 15,
+   "detected": 0,
+   "failures": 263,
+   "failure_rate": 0.10953769262807164,
+   "ci95": [
+    0.0976635434230184,
+    0.12265927947131168
+   ]
+  },
+  "h0/w1_matmul/chip": {
+   "runs": 2401,
+   "masked": 1650,
+   "sdc": 401,
+   "crash": 113,
+   "hang": 237,
+   "detected": 0,
+   "failures": 751,
+   "failure_rate": 0.3127863390254061,
+   "ci95": [
+    0.29455301136447376,
+    0.3316177714525944
+   ]
+  },
+  "h0/w1_matmul/control": {
+   "runs": 2401,
+   "masked": 946,
+   "sdc": 312,
+   "crash": 151,
+   "hang": 992,
+   "detected": 0,
+   "failures": 1455,
+   "failure_rate": 0.6059975010412328,
+   "ci95": [
+    0.5862980090767203,
+    0.6253583552682322
+   ]
+  },
+  "h0/w1_matmul/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h0/w1_matmul/decoder": {
+   "runs": 2401,
+   "masked": 2148,
+   "sdc": 139,
+   "crash": 101,
+   "hang": 13,
+   "detected": 0,
+   "failures": 253,
+   "failure_rate": 0.10537276134943774,
+   "ci95": [
+    0.0937156660874552,
+    0.11829060025108105
+   ]
+  },
+  "h0/w1_matmul/memif": {
+   "runs": 2401,
+   "masked": 2072,
+   "sdc": 95,
+   "crash": 191,
+   "hang": 43,
+   "detected": 0,
+   "failures": 329,
+   "failure_rate": 0.13702623906705538,
+   "ci95": [
+    0.12385006432098686,
+    0.15136203184158234
+   ]
+  },
+  "h0/w1_matmul/pc": {
+   "runs": 2401,
+   "masked": 1339,
+   "sdc": 69,
+   "crash": 962,
+   "hang": 31,
+   "detected": 0,
+   "failures": 1062,
+   "failure_rate": 0.44231570179092045,
+   "ci95": [
+    0.4225574152684219,
+    0.4622582764338338
+   ]
+  },
+  "h0/w1_matmul/regfile": {
+   "runs": 2401,
+   "masked": 1433,
+   "sdc": 513,
+   "crash": 66,
+   "hang": 389,
+   "detected": 0,
+   "failures": 968,
+   "failure_rate": 0.4031653477717618,
+   "ci95": [
+    0.3837141204119999,
+    0.42292593966579395
+   ]
+  },
+  "h0/w4_attitude/alu": {
+   "runs": 2401,
+   "masked": 2071,
+   "sdc": 309,
+   "crash": 13,
+   "hang": 8,
+   "detected": 0,
+   "failures": 330,
+   "failure_rate": 0.1374427321949188,
+   "ci95": [
+    0.12424838637268121,
+    0.1517953654454674
+   ]
+  },
+  "h0/w4_attitude/chip": {
+   "runs": 2401,
+   "masked": 1583,
+   "sdc": 553,
+   "crash": 118,
+   "hang": 147,
+   "detected": 0,
+   "failures": 818,
+   "failure_rate": 0.34069137859225324,
+   "ci95": [
+    0.3220019728588945,
+    0.3598897388819922
+   ]
+  },
+  "h0/w4_attitude/control": {
+   "runs": 2401,
+   "masked": 795,
+   "sdc": 436,
+   "crash": 204,
+   "hang": 966,
+   "detected": 0,
+   "failures": 1606,
+   "failure_rate": 0.6688879633486048,
+   "ci95": [
+    0.6498071051513046,
+    0.6874292631861345
+   ]
+  },
+  "h0/w4_attitude/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h0/w4_attitude/decoder": {
+   "runs": 2401,
+   "masked": 2089,
+   "sdc": 238,
+   "crash": 60,
+   "hang": 14,
+   "detected": 0,
+   "failures": 312,
+   "failure_rate": 0.12994585589337776,
+   "ci95": [
+    0.11708522000432278,
+    0.14398873001339693
+   ]
+  },
+  "h0/w4_attitude/memif": {
+   "runs": 2401,
+   "masked": 2039,
+   "sdc": 153,
+   "crash": 166,
+   "hang": 43,
+   "detected": 0,
+   "failures": 362,
+   "failure_rate": 0.15077051228654728,
+   "ci95": [
+    0.13701618750180702,
+    0.16564054529488179
+   ]
+  },
+  "h0/w4_attitude/pc": {
+   "runs": 2401,
+   "masked": 1286,
+   "sdc": 183,
+   "crash": 922,
+   "hang": 10,
+   "detected": 0,
+   "failures": 1115,
+   "failure_rate": 0.46438983756768015,
+   "ci95": [
+    0.4445137333288088,
+    0.48437970811915415
+   ]
+  },
+  "h0/w4_attitude/regfile": {
+   "runs": 2401,
+   "masked": 1369,
+   "sdc": 751,
+   "crash": 90,
+   "hang": 191,
+   "detected": 0,
+   "failures": 1032,
+   "failure_rate": 0.42982090795501876,
+   "ci95": [
+    0.41014686320643523,
+    0.44971915882843905
+   ]
+  },
+  "h1/w1_matmul/alu": {
+   "runs": 2401,
+   "masked": 2143,
+   "sdc": 223,
+   "crash": 23,
+   "hang": 12,
+   "detected": 0,
+   "failures": 258,
+   "failure_rate": 0.10745522698875469,
+   "ci95": [
+    0.09568887921048409,
+    0.12047566540594908
+   ]
+  },
+  "h1/w1_matmul/chip": {
+   "runs": 2401,
+   "masked": 1632,
+   "sdc": 29,
+   "crash": 57,
+   "hang": 11,
+   "detected": 672,
+   "failures": 97,
+   "failure_rate": 0.04039983340274885,
+   "ci95": [
+    0.03323045302504969,
+    0.04903753104310306
+   ]
+  },
+  "h1/w1_matmul/control": {
+   "runs": 2401,
+   "masked": 907,
+   "sdc": 300,
+   "crash": 193,
+   "hang": 1001,
+   "detected": 0,
+   "failures": 1494,
+   "failure_rate": 0.6222407330279051,
+   "ci95": [
+    0.6026672556896948,
+    0.6414236792228536
+   ]
+  },
+  "h1/w1_matmul/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h1/w1_matmul/decoder": {
+   "runs": 2401,
+   "masked": 2163,
+   "sdc": 137,
+   "crash": 83,
+   "hang": 18,
+   "detected": 0,
+   "failures": 238,
+   "failure_rate": 0.09912536443148688,
+   "ci95": [
+    0.08780512142620167,
+    0.11172631007864386
+   ]
+  },
+  "h1/w1_matmul/memif": {
+   "runs": 2401,
+   "masked": 2087,
+   "sdc": 78,
+   "crash": 190,
+   "hang": 46,
+   "detected": 0,
+   "failures": 314,
+   "failure_rate": 0.13077884214910454,
+   "ci95": [
+    0.11788042021190055,
+    0.1448568411169779
+   ]
+  },
+  "h1/w1_matmul/pc": {
+   "runs": 2401,
+   "masked": 1305,
+   "sdc": 70,
+   "crash": 991,
+   "hang": 35,
+   "detected": 0,
+   "failures": 1096,
+   "failure_rate": 0.4564764681382757,
+   "ci95": [
+    0.43663807198988025,
+    0.4764539120020743
+   ]
+  },
+  "h1/w1_matmul/regfile": {
+   "runs": 2401,
+   "masked": 1348,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 1053,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h1/w4_attitude/alu": {
+   "runs": 2401,
+   "masked": 2098,
+   "sdc": 286,
+   "crash": 10,
+   "hang": 7,
+   "detected": 0,
+   "failures": 303,
+   "failure_rate": 0.12619741774260726,
+   "ci95": [
+    0.11350908756821901,
+    0.14007996154928629
+   ]
+  },
+  "h1/w4_attitude/chip": {
+   "runs": 2401,
+   "masked": 1387,
+   "sdc": 72,
+   "crash": 50,
+   "hang": 14,
+   "detected": 878,
+   "failures": 136,
+   "failure_rate": 0.05664306538942107,
+   "ci95": [
+    0.048085357842715754,
+    0.06661719679303287
+   ]
+  },
+  "h1/w4_attitude/control": {
+   "runs": 2401,
+   "masked": 798,
+   "sdc": 416,
+   "crash": 186,
+   "hang": 1001,
+   "detected": 0,
+   "failures": 1603,
+   "failure_rate": 0.6676384839650146,
+   "ci95": [
+    0.6485418054950055,
+    0.6861995958756953
+   ]
+  },
+  "h1/w4_attitude/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h1/w4_attitude/decoder": {
+   "runs": 2401,
+   "masked": 2120,
+   "sdc": 211,
+   "crash": 55,
+   "hang": 15,
+   "detected": 0,
+   "failures": 281,
+   "failure_rate": 0.11703456892961266,
+   "ci95": [
+    0.10478380802054471,
+    0.1305088166742142
+   ]
+  },
+  "h1/w4_attitude/memif": {
+   "runs": 2401,
+   "masked": 2030,
+   "sdc": 151,
+   "crash": 181,
+   "hang": 39,
+   "detected": 0,
+   "failures": 371,
+   "failure_rate": 0.15451895043731778,
+   "ci95": [
+    0.14061427719205297,
+    0.1695273565048502
+   ]
+  },
+  "h1/w4_attitude/pc": {
+   "runs": 2401,
+   "masked": 1255,
+   "sdc": 202,
+   "crash": 934,
+   "hang": 10,
+   "detected": 0,
+   "failures": 1146,
+   "failure_rate": 0.47730112453144524,
+   "ci95": [
+    0.45737430124039385,
+    0.4973004655305299
+   ]
+  },
+  "h1/w4_attitude/regfile": {
+   "runs": 2401,
+   "masked": 1023,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 1378,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h2/w1_matmul/alu": {
+   "runs": 2401,
+   "masked": 2152,
+   "sdc": 214,
+   "crash": 23,
+   "hang": 12,
+   "detected": 0,
+   "failures": 249,
+   "failure_rate": 0.10370678883798418,
+   "ci95": [
+    0.09213816575224547,
+    0.11654147796397325
+   ]
+  },
+  "h2/w1_matmul/chip": {
+   "runs": 2401,
+   "masked": 2287,
+   "sdc": 30,
+   "crash": 58,
+   "hang": 26,
+   "detected": 0,
+   "failures": 114,
+   "failure_rate": 0.04748021657642649,
+   "ci95": [
+    0.03967278850147802,
+    0.05673334171152423
+   ]
+  },
+  "h2/w1_matmul/control": {
+   "runs": 2401,
+   "masked": 889,
+   "sdc": 307,
+   "crash": 169,
+   "hang": 1036,
+   "detected": 0,
+   "failures": 1512,
+   "failure_rate": 0.6297376093294461,
+   "ci95": [
+    0.6102300479013133,
+    0.6488306888116641
+   ]
+  },
+  "h2/w1_matmul/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h2/w1_matmul/decoder": {
+   "runs": 2401,
+   "masked": 2146,
+   "sdc": 143,
+   "crash": 93,
+   "hang": 19,
+   "detected": 0,
+   "failures": 255,
+   "failure_rate": 0.10620574760516452,
+   "ci95": [
+    0.09450477482389609,
+    0.11916480282579893
+   ]
+  },
+  "h2/w1_matmul/memif": {
+   "runs": 2401,
+   "masked": 2076,
+   "sdc": 93,
+   "crash": 186,
+   "hang": 46,
+   "detected": 0,
+   "failures": 325,
+   "failure_rate": 0.13536026655560182,
+   "ci95": [
+    0.12225720217970282,
+    0.14962827136054885
+   ]
+  },
+  "h2/w1_matmul/pc": {
+   "runs": 2401,
+   "masked": 1302,
+   "sdc": 70,
+   "crash": 1000,
+   "hang": 29,
+   "detected": 0,
+   "failures": 1099,
+   "failure_rate": 0.4577259475218659,
+   "ci95": [
+    0.4378812619197,
+    0.4777056890389928
+   ]
+  },
+  "h2/w1_matmul/regfile": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h2/w4_attitude/alu": {
+   "runs": 2401,
+   "masked": 2050,
+   "sdc": 323,
+   "crash": 13,
+   "hang": 15,
+   "detected": 0,
+   "failures": 351,
+   "failure_rate": 0.14618908788004997,
+   "ci95": [
+    0.13262267785174334,
+    0.16088584273357223
+   ]
+  },
+  "h2/w4_attitude/chip": {
+   "runs": 2401,
+   "masked": 2273,
+   "sdc": 57,
+   "crash": 54,
+   "hang": 17,
+   "detected": 0,
+   "failures": 128,
+   "failure_rate": 0.053311120366513955,
+   "ci95": [
+    0.045017565795321554,
+    0.06303174359579203
+   ]
+  },
+  "h2/w4_attitude/control": {
+   "runs": 2401,
+   "masked": 773,
+   "sdc": 430,
+   "crash": 189,
+   "hang": 1009,
+   "detected": 0,
+   "failures": 1628,
+   "failure_rate": 0.6780508121615993,
+   "ci95": [
+    0.6590905617083533,
+    0.6964422310518321
+   ]
+  },
+  "h2/w4_attitude/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h2/w4_attitude/decoder": {
+   "runs": 2401,
+   "masked": 2102,
+   "sdc": 230,
+   "crash": 61,
+   "hang": 8,
+   "detected": 0,
+   "failures": 299,
+   "failure_rate": 0.12453144523115368,
+   "ci95": [
+    0.1119209119420839,
+    0.13834151455310387
+   ]
+  },
+  "h2/w4_attitude/memif": {
+   "runs": 2401,
+   "masked": 2038,
+   "sdc": 139,
+   "crash": 189,
+   "hang": 35,
+   "detected": 0,
+   "failures": 363,
+   "failure_rate": 0.15118700541441066,
+   "ci95": [
+    0.13741582618775408,
+    0.16607256226451408
+   ]
+  },
+  "h2/w4_attitude/pc": {
+   "runs": 2401,
+   "masked": 1245,
+   "sdc": 193,
+   "crash": 957,
+   "hang": 6,
+   "detected": 0,
+   "failures": 1156,
+   "failure_rate": 0.4814660558100791,
+   "ci95": [
+    0.4615257209395518,
+    0.5014656023871658
+   ]
+  },
+  "h2/w4_attitude/regfile": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h3/w1_matmul/alu": {
+   "runs": 2401,
+   "masked": 2190,
+   "sdc": 180,
+   "crash": 24,
+   "hang": 7,
+   "detected": 0,
+   "failures": 211,
+   "failure_rate": 0.08788004997917534,
+   "ci95": [
+    0.07720367252082481,
+    0.0998730562833774
+   ]
+  },
+  "h3/w1_matmul/chip": {
+   "runs": 2401,
+   "masked": 1790,
+   "sdc": 309,
+   "crash": 75,
+   "hang": 227,
+   "detected": 0,
+   "failures": 611,
+   "failure_rate": 0.25447730112453143,
+   "ci95": [
+    0.23745663935599823,
+    0.2722823516799565
+   ]
+  },
+  "h3/w1_matmul/control": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h3/w1_matmul/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h3/w1_matmul/decoder": {
+   "runs": 2401,
+   "masked": 2164,
+   "sdc": 149,
+   "crash": 70,
+   "hang": 18,
+   "detected": 0,
+   "failures": 237,
+   "failure_rate": 0.09870887130362349,
+   "ci95": [
+    0.0874115887078881,
+    0.11128818714137806
+   ]
+  },
+  "h3/w1_matmul/memif": {
+   "runs": 2401,
+   "masked": 2118,
+   "sdc": 77,
+   "crash": 171,
+   "hang": 35,
+   "detected": 0,
+   "failures": 283,
+   "failure_rate": 0.11786755518533944,
+   "ci95": [
+    0.1055760134726172,
+    0.1313799225333005
+   ]
+  },
+  "h3/w1_matmul/pc": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h3/w1_matmul/regfile": {
+   "runs": 2401,
+   "masked": 1398,
+   "sdc": 530,
+   "crash": 77,
+   "hang": 396,
+   "detected": 0,
+   "failures": 1003,
+   "failure_rate": 0.4177426072469804,
+   "ci95": [
+    0.39816219843519685,
+    0.4375858095878754
+   ]
+  },
+  "h3/w4_attitude/alu": {
+   "runs": 2401,
+   "masked": 2060,
+   "sdc": 325,
+   "crash": 10,
+   "hang": 6,
+   "detected": 0,
+   "failures": 341,
+   "failure_rate": 0.14202415660141607,
+   "ci95": [
+    0.12863268480662673,
+    0.156559279222895
+   ]
+  },
+  "h3/w4_attitude/chip": {
+   "runs": 2401,
+   "masked": 1705,
+   "sdc": 499,
+   "crash": 69,
+   "hang": 128,
+   "detected": 0,
+   "failures": 696,
+   "failure_rate": 0.28987921699291963,
+   "ci95": [
+    0.27207834330722924,
+    0.308351378452973
+   ]
+  },
+  "h3/w4_attitude/control": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h3/w4_attitude/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h3/w4_attitude/decoder": {
+   "runs": 2401,
+   "masked": 2086,
+   "sdc": 239,
+   "crash": 67,
+   "hang": 9,
+   "detected": 0,
+   "failures": 315,
+   "failure_rate": 0.13119533527696792,
+   "ci95": [
+    0.11827808793918754,
+    0.1452908290452703
+   ]
+  },
+  "h3/w4_attitude/memif": {
+   "runs": 2401,
+   "masked": 2021,
+   "sdc": 160,
+   "crash": 170,
+   "hang": 50,
+   "detected": 0,
+   "failures": 380,
+   "failure_rate": 0.1582673885880883,
+   "ci95": [
+    0.14421532924000147,
+    0.17341120535711618
+   ]
+  },
+  "h3/w4_attitude/pc": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h3/w4_attitude/regfile": {
+   "runs": 2401,
+   "masked": 1380,
+   "sdc": 750,
+   "crash": 80,
+   "hang": 191,
+   "detected": 0,
+   "failures": 1021,
+   "failure_rate": 0.4252394835485214,
+   "ci95": [
+    0.40559953680672634,
+    0.44511827301677465
+   ]
+  },
+  "h4/w1_matmul/alu": {
+   "runs": 2401,
+   "masked": 2160,
+   "sdc": 214,
+   "crash": 20,
+   "hang": 7,
+   "detected": 0,
+   "failures": 241,
+   "failure_rate": 0.10037484381507705,
+   "ci95": [
+    0.08898610556455464,
+    0.11304029290702905
+   ]
+  },
+  "h4/w1_matmul/chip": {
+   "runs": 2401,
+   "masked": 2349,
+   "sdc": 32,
+   "crash": 17,
+   "hang": 3,
+   "detected": 0,
+   "failures": 52,
+   "failure_rate": 0.021657642648896292,
+   "ci95": [
+    0.016554015434311987,
+    0.028289464132768616
+   ]
+  },
+  "h4/w1_matmul/control": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h4/w1_matmul/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h4/w1_matmul/decoder": {
+   "runs": 2401,
+   "masked": 2147,
+   "sdc": 139,
+   "crash": 99,
+   "hang": 16,
+   "detected": 0,
+   "failures": 254,
+   "failure_rate": 0.10578925447730113,
+   "ci95": [
+    0.094110190834063,
+    0.11872773116005264
+   ]
+  },
+  "h4/w1_matmul/memif": {
+   "runs": 2401,
+   "masked": 2098,
+   "sdc": 82,
+   "crash": 182,
+   "hang": 39,
+   "detected": 0,
+   "failures": 303,
+   "failure_rate": 0.12619741774260726,
+   "ci95": [
+    0.11350908756821901,
+    0.14007996154928629
+   ]
+  },
+  "h4/w1_matmul/pc": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h4/w1_matmul/regfile": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h4/w4_attitude/alu": {
+   "runs": 2401,
+   "masked": 2077,
+   "sdc": 309,
+   "crash": 11,
+   "hang": 4,
+   "detected": 0,
+   "failures": 324,
+   "failure_rate": 0.13494377342773844,
+   "ci95": [
+    0.12185909398429458,
+    0.14919472390037775
+   ]
+  },
+  "h4/w4_attitude/chip": {
+   "runs": 2401,
+   "masked": 2352,
+   "sdc": 38,
+   "crash": 8,
+   "hang": 3,
+   "detected": 0,
+   "failures": 49,
+   "failure_rate": 0.02040816326530612,
+   "ci95": [
+    0.015471511165093694,
+    0.026877001435248765
+   ]
+  },
+  "h4/w4_attitude/control": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h4/w4_attitude/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h4/w4_attitude/decoder": {
+   "runs": 2401,
+   "masked": 2072,
+   "sdc": 261,
+   "crash": 59,
+   "hang": 9,
+   "detected": 0,
+   "failures": 329,
+   "failure_rate": 0.13702623906705538,
+   "ci95": [
+    0.12385006432098686,
+    0.15136203184158234
+   ]
+  },
+  "h4/w4_attitude/memif": {
+   "runs": 2401,
+   "masked": 2003,
+   "sdc": 147,
+   "crash": 208,
+   "hang": 43,
+   "detected": 0,
+   "failures": 398,
+   "failure_rate": 0.1657642648896293,
+   "ci95": [
+    0.15142598419735215,
+    0.18117035220019434
+   ]
+  },
+  "h4/w4_attitude/pc": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h4/w4_attitude/regfile": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/alu": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/chip": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/control": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/decoder": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/memif": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/pc": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w1_matmul/regfile": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/alu": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/chip": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/control": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/counters": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/decoder": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/memif": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/pc": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  },
+  "h5/w4_attitude/regfile": {
+   "runs": 2401,
+   "masked": 2401,
+   "sdc": 0,
+   "crash": 0,
+   "hang": 0,
+   "detected": 0,
+   "failures": 0,
+   "failure_rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ]
+  }
+ },
+ "P1": {
+  "supported": false,
+  "detail": {
+   "w1_matmul": {
+    "failures": 0,
+    "detected": 1053,
+    "detected_ci95": [
+     0.4188329095133012,
+     0.45849788128874003
+    ],
+    "h0_failure_ci95": [
+     0.3837141204119999,
+     0.42292593966579395
+    ]
+   },
+   "w4_attitude": {
+    "failures": 0,
+    "detected": 1378,
+    "detected_ci95": [
+     0.5540450736140318,
+     0.5935738052513085
+    ],
+    "h0_failure_ci95": [
+     0.41014686320643523,
+     0.44971915882843905
+    ]
+   }
+  }
+ },
+ "P2": {
+  "supported": true,
+  "detail": {
+   "w1_matmul": [
+    0,
+    0
+   ],
+   "w4_attitude": [
+    0,
+    0
+   ]
+  }
+ },
+ "P3": {
+  "supported": true,
+  "detail": {
+   "pc/w1_matmul": 0,
+   "pc/w4_attitude": 0,
+   "control/w1_matmul": 0,
+   "control/w4_attitude": 0
+  }
+ },
+ "P4": {
+  "supported": true,
+  "detail": {
+   "pc/w1_matmul": 0,
+   "pc/w4_attitude": 0,
+   "control/w1_matmul": 0,
+   "control/w4_attitude": 0,
+   "regfile/w1_matmul": 0,
+   "regfile/w4_attitude": 0
+  }
+ },
+ "P5": {
+  "supported": true,
+  "detail": {
+   "pc/w1_matmul": 0,
+   "pc/w4_attitude": 0,
+   "control/w1_matmul": 0,
+   "control/w4_attitude": 0,
+   "decoder/w1_matmul": 0,
+   "decoder/w4_attitude": 0,
+   "alu/w1_matmul": 0,
+   "alu/w4_attitude": 0,
+   "memif/w1_matmul": 0,
+   "memif/w4_attitude": 0,
+   "counters/w1_matmul": 0,
+   "counters/w4_attitude": 0,
+   "regfile/w1_matmul": 0,
+   "regfile/w4_attitude": 0,
+   "chip/w1_matmul": 0,
+   "chip/w4_attitude": 0
+  }
+ },
+ "P6": {
+  "supported": true,
+  "not_overlapping": []
+ },
+ "chip": {
+  "h0/w1_matmul": {
+   "rate": 0.3127863390254061,
+   "ci95": [
+    0.29455301136447376,
+    0.3316177714525944
+   ],
+   "weight": 490.1361932528113,
+   "weight_ci95": [
+    461.5645688081304,
+    519.6450478662155
+   ],
+   "failures": 751,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h0/w4_attitude": {
+   "rate": 0.34069137859225324,
+   "ci95": [
+    0.3220019728588945,
+    0.3598897388819922
+   ],
+   "weight": 533.8633902540608,
+   "weight_ci95": [
+    504.57709146988765,
+    563.9472208280818
+   ],
+   "failures": 818,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h1/w1_matmul": {
+   "rate": 0.04039983340274885,
+   "ci95": [
+    0.03323045302504969,
+    0.04903753104310306
+   ],
+   "weight": 64.55893377759267,
+   "weight_ci95": [
+    53.10226393402941,
+    78.36197460687869
+   ],
+   "failures": 97,
+   "runs": 2401,
+   "detected": 672
+  },
+  "h1/w4_attitude": {
+   "rate": 0.05664306538942107,
+   "ci95": [
+    0.048085357842715754,
+    0.06661719679303287
+   ],
+   "weight": 90.51561849229488,
+   "weight_ci95": [
+    76.84040183265978,
+    106.45428047526651
+   ],
+   "failures": 136,
+   "runs": 2401,
+   "detected": 878
+  },
+  "h2/w1_matmul": {
+   "rate": 0.04748021657642649,
+   "ci95": [
+    0.03967278850147802,
+    0.05673334171152423
+   ],
+   "weight": 84.70470637234486,
+   "weight_ci95": [
+    70.77625468663679,
+    101.21228161335922
+   ],
+   "failures": 114,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h2/w4_attitude": {
+   "rate": 0.053311120366513955,
+   "ci95": [
+    0.045017565795321554,
+    0.06303174359579203
+   ],
+   "weight": 95.10703873386089,
+   "weight_ci95": [
+    80.31133737885365,
+    112.44863057489297
+   ],
+   "failures": 128,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h3/w1_matmul": {
+   "rate": 0.25447730112453143,
+   "ci95": [
+    0.23745663935599823,
+    0.2722823516799565
+   ],
+   "weight": 440.5002082465639,
+   "weight_ci95": [
+    411.03744272523295,
+    471.32075075800475
+   ],
+   "failures": 611,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h3/w4_attitude": {
+   "rate": 0.28987921699291963,
+   "ci95": [
+    0.27207834330722924,
+    0.308351378452973
+   ],
+   "weight": 501.78092461474387,
+   "weight_ci95": [
+    470.9676122648138,
+    533.7562361020963
+   ],
+   "failures": 696,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h4/w1_matmul": {
+   "rate": 0.021657642648896292,
+   "ci95": [
+    0.016554015434311987,
+    0.028289464132768616
+   ],
+   "weight": 42.189087880049975,
+   "weight_ci95": [
+    32.247222066039754,
+    55.107876130633265
+   ],
+   "failures": 52,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h4/w4_attitude": {
+   "rate": 0.02040816326530612,
+   "ci95": [
+    0.015471511165093694,
+    0.026877001435248765
+   ],
+   "weight": 39.755102040816325,
+   "weight_ci95": [
+    30.138503749602517,
+    52.35639879586459
+   ],
+   "failures": 49,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h5/w1_matmul": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ],
+   "weight": 0.0,
+   "weight_ci95": [
+    0.0,
+    7.514101283585894
+   ],
+   "failures": 0,
+   "runs": 2401,
+   "detected": 0
+  },
+  "h5/w4_attitude": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0015973854769527835
+   ],
+   "weight": 0.0,
+   "weight_ci95": [
+    0.0,
+    7.514101283585894
+   ],
+   "failures": 0,
+   "runs": 2401,
+   "detected": 0
+  }
+ },
+ "P7": {
+  "supported": false,
+  "detail": {
+   "w1_matmul": {
+    "h0>h3": false,
+    "h3>h1": true,
+    "h3>h2": true,
+    "h1~h2": true,
+    "h1>h4": false,
+    "h2>h4": true,
+    "h4>h5": true
+   },
+   "w4_attitude": {
+    "h0>h3": false,
+    "h3>h1": true,
+    "h3>h2": true,
+    "h1~h2": true,
+    "h1>h4": true,
+    "h2>h4": true,
+    "h4>h5": true
+   }
+  }
+ },
+ "P8": {
+  "supported": true,
+  "detail": {
+   "w1_matmul": {
+    "h4": {
+     "ratio": 0.08607625484676036,
+     "ci95": [
+      0.06205624819952469,
+      0.11939364469186818
+     ]
+    },
+    "h5": {
+     "ratio": 0.0,
+     "ci95": [
+      0.0,
+      0.01627963191149852
+     ]
+    },
+    "h4_chip_failures": 52
+   },
+   "w4_attitude": {
+    "h4": {
+     "ratio": 0.07446680698951323,
+     "ci95": [
+      0.05344206449913543,
+      0.1037629327232133
+     ]
+    },
+    "h5": {
+     "ratio": 0.0,
+     "ci95": [
+      0.0,
+      0.014891879577204949
+     ]
+    },
+    "h4_chip_failures": 49
+   }
+  }
+ },
+ "ratios_all": {
+  "h0/w1_matmul": {
+   "ratio": 1.0,
+   "ci95": [
+    0.888230477137082,
+    1.1258339200690008
+   ]
+  },
+  "h0/w4_attitude": {
+   "ratio": 1.0,
+   "ci95": [
+    0.894723961453313,
+    1.1176631487276651
+   ]
+  },
+  "h1/w1_matmul": {
+   "ratio": 0.13171631613071533,
+   "ci95": [
+    0.10218949290882261,
+    0.1697746748829269
+   ]
+  },
+  "h1/w4_attitude": {
+   "ratio": 0.16954827797654246,
+   "ci95": [
+    0.1362545979388458,
+    0.21097723672938398
+   ]
+  },
+  "h2/w1_matmul": {
+   "ratio": 0.17281871352980116,
+   "ci95": [
+    0.13620115303178718,
+    0.21928087304169258
+   ]
+  },
+  "h2/w4_attitude": {
+   "ratio": 0.178148643398455,
+   "ci95": [
+    0.14240931493717993,
+    0.2228571857024225
+   ]
+  },
+  "h3/w1_matmul": {
+   "ratio": 0.8987302188870486,
+   "ci95": [
+    0.7909965550774498,
+    1.021137198583217
+   ]
+  },
+  "h3/w4_attitude": {
+   "ratio": 0.9399051026442379,
+   "ci95": [
+    0.8351271091880909,
+    1.0578289128172795
+   ]
+  },
+  "h4/w1_matmul": {
+   "ratio": 0.08607625484676036,
+   "ci95": [
+    0.06205624819952469,
+    0.11939364469186818
+   ]
+  },
+  "h4/w4_attitude": {
+   "ratio": 0.07446680698951323,
+   "ci95": [
+    0.05344206449913543,
+    0.1037629327232133
+   ]
+  },
+  "h5/w1_matmul": {
+   "ratio": 0.0,
+   "ci95": [
+    0.0,
+    0.01627963191149852
+   ]
+  },
+  "h5/w4_attitude": {
+   "ratio": 0.0,
+   "ci95": [
+    0.0,
+    0.014891879577204949
+   ]
+  }
+ }
+}

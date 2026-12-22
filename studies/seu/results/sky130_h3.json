@@ -1,0 +1,25 @@
+{
+ "variant": "h3",
+ "run": "build/seu/synth/h3/runs/RUN_2026-12-19_20-57-18",
+ "clock_period_ns": 25.0,
+ "core_area_um2": 106824,
+ "die_area_um2": 218701,
+ "stdcell_count": 12943,
+ "flip_flops": 1734,
+ "yosys_cell_area_um2": 81096.528,
+ "power_mw": 6.520089,
+ "r2r_mhz": 80.07361006826355,
+ "r2r_mhz_ss": 38.5802364945349,
+ "setup_slack_ns_tt": 8.754508477052633,
+ "setup_slack_ns_ss": -0.9200072075680797,
+ "worst_path_end_tt": "mem_la_read",
+ "hold_slack_ns_worst_corner": 0.10936113435486437,
+ "max_slew_violations_tt": 16,
+ "signoff": {
+  "magic__drc_error__count": 0,
+  "klayout__drc_error__count": 0,
+  "design__lvs_error__count": 0,
+  "route__drc_errors": 0,
+  "route__antenna_violation__count": 0
+ }
+}
