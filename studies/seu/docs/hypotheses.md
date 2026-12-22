@@ -129,3 +129,41 @@ What the contradictions mean:
 
 Exploratory, not predicted: H1 and H2 give the same chip failure weight (overlapping), but H1
 stops the run on 28% (W1) and 37% (W4) of all upsets (`detected`), which H2 corrects silently.
+
+---
+
+# Hypotheses for E5 (H4 on W2, quicksort)
+
+Status: **DRAFT, 22 Dec 2026. Not reviewed, not approved, nothing run.** Boniface reviews this
+first; edits are welcome until E5 starts, none after.
+
+**Why.** E2 compared the variants only on W1 and W4, the two workloads where the register file fails
+most (E1: 41.5% and 43.2%). On W2 it fails 15.2% of the time, so protecting it should be worth less.
+If so, the paper's "H4 removes 91–93%" holds only for programs like W1 and W4.
+
+**What was already seen.** All of E1 (including H0 on W2), E2 and E3. The variant tests and
+`make demo` flip a few chosen bits on W2. No `chip` cell and no H4 campaign has been run on W2. The
+numbers below are calculated from E1, so this is a test of whether E1's per-unit rates predict a
+hardened core on another program, not a blind guess.
+
+**Calculation** (E1's W2 rate × fault sites, per unit): H0 weight = 237.7, so a chip rate of 237.7 / 1,567
+= 15.2%. H4 leaves only decoder + ALU + memory interface = 46.4, so 46.4 / 1,948 = 2.4%. Ratio = **0.195**.
+The same calculation gives 0.089 for W1 and 0.097 for W4, where E2 measured 0.086 and 0.074.
+
+E5: variants H0, H4 × W2 × `chip` × 9,604 runs = 19,208 runs. Weight and conservative ratio interval
+as defined for E2.
+
+| # | Prediction | Reason | Judged by |
+|---|---|---|---|
+| S1 | H4 leaves a **larger share** of failures on W2 than on W1 or W4. | The register file causes about 63% of H0's failures on W2, against 82–83% on W1 and W4. | Lower limit of W2's H4/H0 ratio above E2's upper limits, 0.119 (W1) and 0.104 (W4). |
+| S2 | H4 still removes **most** failures on W2: ratio below 0.30. | Calculated ratio 0.195. | Upper limit of the ratio < 0.30. |
+| S3 | What H4 leaves is about the **same absolute amount** as on W1 and W4. | The unprotected units' rates change little between programs (E1). | Interval of H4's weight on W2 overlaps E2's on W1 [32.2, 55.1] and on W4 [30.1, 52.4]. |
+| S4 | H0's chip rate matches E1's per-unit rates. | Same core, same program, different sampling. | 15.2% lies inside E5's 95% interval for H0. |
+
+**What each result would mean for the paper.** S1 and S2 supported: report H4's benefit as a range
+across programs, about 80% to 93%. S1 not supported: the benefit depends less on the program than we
+claim, and the "workload-aware" argument must be weakened. S2 not supported: H4 is not enough for
+programs like W2.
+
+**Sample size.** Simulating the experiment 4,000 times with the calculated rates, S1 came out clearly
+in 82% of repeats with 2,401 runs per cell, 98.9% with 5,000 and more than 99.9% with 9,604.

@@ -18,6 +18,7 @@
 #   make variant-diff     show what make_core.py changed in PicoRV32 for VARIANT (h1-h4)
 #   make cells            Yosys cell + flip-flop counts of VARIANT (technology-independent cost)
 #   make verdicts         judge the E1 and E2/E3 hypotheses from the raw campaign CSVs
+#   make demo             one register-bit flip in H0, H1, H2, H5, live (ARGS=--random)
 #   make figures          all paper figures (studies/seu/paper/figures/)
 #   make synth [RUN=1]    SKY130 netlist of VARIANT (+ LibreLane place & route with RUN=1)
 #   make clean            remove build outputs
@@ -68,7 +69,7 @@ MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo
 all: sim
 
 sw: $(HEX)
@@ -145,7 +146,13 @@ fi-test:
 	@for v in h0 h1 h2 h3 h4 h5; do $(MAKE) -s fi VARIANT=$$v || exit 1; done
 	@for w in $(shell $(PYTHON) platform/tests/list_programs.py --study $(STUDY)); do \
 	  $(MAKE) -s sw STUDY=$(STUDY) PROG=$$w >/dev/null || exit 1; done
-	$(PYTHON) -m pytest -q platform/fi studies/seu/rtl/variants
+	$(PYTHON) -m pytest -q platform/fi studies/seu/rtl/variants studies/seu/demo
+
+# Live demo: one register-bit flip in H0, H1, H2 and H5 (options: ARGS="--random --step").
+demo:
+	@for v in h0 h1 h2 h5; do $(MAKE) -s fi VARIANT=$$v >/dev/null || exit 1; done
+	@$(MAKE) -s sw STUDY=seu PROG=w2_qsort >/dev/null
+	@$(PYTHON) studies/seu/demo/demo.py $(ARGS)
 
 # Campaigns: results go to studies/$(STUDY)/results/raw/ (git-ignored); re-running resumes.
 smoke: $(FIBIN)

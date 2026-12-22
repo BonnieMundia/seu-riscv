@@ -28,6 +28,7 @@ layouts). Gate 4 is in progress: the paper is a draft, `studies/seu/paper/paper.
 
 ## Try it
 ```sh
+make demo                       # one bit flip, four versions of the CPU, live
 make gate1                      # golden outputs + instruction-by-instruction check
 make fi-test                    # injector and variant tests
 make smoke                      # 70 injections, a few seconds

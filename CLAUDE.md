@@ -71,6 +71,7 @@ code first and review it; (6) experiments on `play/*` branches or undone with `g
 - `make lockstep [W=x]` — cocotb: RTL must match the golden ISS per instruction (PCs via
   launch_next_insn, register writes, stores) for workloads + platform tests.
 - `make gate1` = golden + lockstep. `make wave PROG=x` — VCD. `make clean`.
+- `make demo [ARGS="--random --step"]` — same register-bit flip in H0, H1, H2, H5, live.
 - Add a workload: studies/<study>/sw/x.c + function in studies/<study>/sw/ref/workloads.py.
 
 ## SEU study

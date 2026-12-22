@@ -74,3 +74,5 @@ One line per decision: `YYYY-MM-DD — decision — reason`.
 - 2026-12-22 Power is read from the typical-corner power.rpt; metrics.json `power__total` belongs to another corner (H0 6.86 vs 5.82 mW).
 - 2026-12-22 TMR survives layout: H3 and H4 final netlists keep all three copies of each non-constant TMR bit (83 of 84; one constant bit removed in all three copies).
 - 2026-12-22 Fig 5 fix: the two PC registers' axis labels were swapped in the uncommitted draft (reg_next_pc is the one that fails ~91%); labels are now derived from the data.
+- 2026-12-22 Demo = one register-bit flip (x8 bit 3, cycle 10,000, W2) in H0, H1, H2, H5 with the campaign's own injector and classifier; "corrected"/"outvoted" is printed only if the same flip breaks H0. Approved by Boniface.
+- 2026-12-22 E5 drafted (H0 and H4 on W2, chip cell, 9,604 runs per cell): tests whether H4's benefit holds where the register file matters less. Not run; waits for Boniface's review of the predictions.
