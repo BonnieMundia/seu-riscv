@@ -53,3 +53,7 @@ A shared, core-agnostic platform plus two studies (details: `docs/platform.md`):
   results and paper.
 - `studies/hdc/`: a second study on hyperdimensional computing (separate branch).
 - `docs/`: tool versions (`environment.md`), platform design, learning walkthroughs.
+
+## Licence
+Code: MIT (`LICENSE`). Paper and figures: CC BY 4.0. PicoRV32 and a few other parts keep their own
+licences: see `LICENSES.md`.
