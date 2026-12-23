@@ -24,6 +24,7 @@
 #   make explorer-test    check the page's gate-level chips: golden runs + real faults (~1 min)
 #   make board            rebuild the KiCad board, check it, export pictures + 3D file (build/seu/board/)
 #   make board-check      KiCad's rules + 3 deliberate faults on studies/seu/board (~10 s)
+#   make film             render the Blender film studies/seu/film/bitflip.mp4 (needs make board; ~10 min)
 #   make figures          all paper figures (studies/seu/paper/figures/)
 #   make synth [RUN=1]    SKY130 netlist of VARIANT (+ LibreLane place & route with RUN=1)
 #   make clean            remove build outputs
@@ -74,7 +75,7 @@ MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check explorer explorer-test board board-check board-pdf board-png board-glb
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check explorer explorer-test board board-check board-pdf board-png board-glb film film-data
 all: sim
 
 sw: $(HEX)
@@ -225,6 +226,18 @@ board-glb:
 
 board-check: $(BOUT)/config/10.0/sym-lib-table
 	KICAD_CONFIG_HOME=$(CURDIR)/$(BOUT)/config python3 $(BOARD)/check.py
+
+# The film. Interrupted? Run it again: finished frames are kept. After changing film.py, remove build/seu/film/<shot>/.
+FILM    := studies/seu/film
+FOUT    := build/seu/film
+KLAYOUT ?= $(firstword $(wildcard /nix/store/*-klayout-0.30.14/bin/klayout))
+film-data:
+	node $(FILM)/extract_run.js
+	FILM_OUT=$(CURDIR)/$(FOUT) FILM_GDS=$(firstword $(wildcard build/seu/synth/h0/runs/*/final/gds/picorv32.gds)) $(KLAYOUT) -b -r $(FILM)/extract_layout.py
+
+film: film-data
+	for shot in chip spread open board answer; do blender -b --python-exit-code 1 --python $(FILM)/film.py -- $$shot || exit 1; done
+	blender -b --python-exit-code 1 --python $(FILM)/film_cut.py
 
 # SKY130: map the core to sky130_fd_sc_hd with our own Yosys run (keeps TMR copies apart), then
 # LibreLane (floorplan, place, CTS, route, STA, power). Needs LibreLane: ask Boniface before running.
