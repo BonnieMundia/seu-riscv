@@ -25,6 +25,8 @@
 #   make board            rebuild the KiCad board, check it, export pictures + 3D file (build/seu/board/)
 #   make board-check      KiCad's rules + 3 deliberate faults on studies/seu/board (~10 s)
 #   make film             render the Blender film studies/seu/film/bitflip.mp4 (needs make board; ~10 min)
+#   make data-package     pack the raw campaign data for publication and test the package
+#   make data-replay      redraw all samples from their seeds, repeat 400 random runs
 #   make film-blend       save two film scenes as Blender files, to explore and edit
 #   make figures          all paper figures (studies/seu/paper/figures/)
 #   make synth [RUN=1]    SKY130 netlist of VARIANT (+ LibreLane place & route with RUN=1)
@@ -76,7 +78,7 @@ MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check explorer explorer-test board board-check board-pdf board-png board-glb film film-data film-blend
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check explorer explorer-test board board-check board-pdf board-png board-glb film film-data film-blend data-package data-replay
 all: sim
 
 sw: $(HEX)
@@ -194,6 +196,15 @@ figures:
 paper-check:
 	$(PYTHON) studies/seu/analysis/check_paper.py
 	$(PYTHON) -m pytest -q studies/seu/analysis
+
+# Raw data for publication: pack and test the package (nothing is uploaded); redraw every sample
+# from its seed and simulate 400 random rows again.
+data-package:
+	$(PYTHON) studies/seu/release/make_package.py
+data-replay:
+	@for v in h0 h1 h2 h3 h4 h5; do $(MAKE) -s fi VARIANT=$$v >/dev/null || exit 1; done
+	@for w in $(shell $(PYTHON) platform/tests/list_programs.py --study seu); do $(MAKE) -s sw STUDY=seu PROG=$$w >/dev/null || exit 1; done
+	$(PYTHON) studies/seu/release/replay.py
 
 # The 3D page. Its chip data is committed; rebuild that with explorer/build_data.py after a new layout.
 explorer:

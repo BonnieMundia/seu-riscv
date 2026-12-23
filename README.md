@@ -54,6 +54,9 @@ A shared, core-agnostic platform plus two studies (details: `docs/platform.md`):
 - `studies/hdc/`: a second study on hyperdimensional computing (separate branch).
 - `docs/`: tool versions (`environment.md`), platform design, learning walkthroughs.
 
+## Raw data
+All 307,084 runs: `studies/seu/release/seu-riscv-data-v1.zip` (3.4 MB, CC BY 4.0). Unpack it and run `python3 verify.py`.
+
 ## Licence
 Code: MIT (`LICENSE`). Paper and figures: CC BY 4.0. PicoRV32 and a few other parts keep their own
 licences: see `LICENSES.md`.

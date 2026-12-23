@@ -4,6 +4,7 @@
 |---|---|
 | Code, and everything not listed below | MIT, see `LICENSE` |
 | Paper, tables and figures: `studies/seu/paper/` | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), © 2026 Boniface Mundia |
+| Raw campaign data (`make data-package`) | CC BY 4.0, © 2026 Boniface Mundia |
 | `platform/rtl/picorv32/` | ISC, © Claire Xenia Wolf, see `platform/rtl/picorv32/COPYING` |
 | `studies/seu/board/lib/seu.pretty/` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): edited copies of KiCad library footprints |
 
