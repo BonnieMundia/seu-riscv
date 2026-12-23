@@ -57,7 +57,7 @@ Everything here is simulation. No chip was made and nothing was put under real r
 
 ## What comes next
 
-All four planned milestones are finished. What remains is to submit the paper. An interactive viewer and a demo video were in the original plan and have not been made; there is a short live demo that runs on a laptop.
+All four planned milestones are finished. What remains is to submit the paper. An interactive 3D explorer, a 46-second film of one bit flip and a short live demo that runs on a laptop have also been made. The explorer and the film can be seen on the [project page](https://eee-portfolio-rho.vercel.app/projects/seu-riscv).
 
 ## Why it matters
 

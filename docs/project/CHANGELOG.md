@@ -9,6 +9,9 @@ Source of truth is the repo. Numbers are only copied from repo files, never inve
 On "update docs": re-read the repo from the latest commit below onwards (`git log <commit>..HEAD`),
 add what changed, bump the version, and add an entry here listing the changes.
 
+## Correction (23 Dec 2026) — repo at `3a2f511`
+**summary.md** only: it said the interactive viewer and demo video had not been made. Both now exist (3D explorer and film); link to the project page added.
+
 ## v3 (22 Dec 2026) — repo at `2dd42c7`
 Covers `361b4b9..2dd42c7`: Gates 3 and 4 built and signed off.
 
