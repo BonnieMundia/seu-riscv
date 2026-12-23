@@ -33,3 +33,8 @@ obj_dir_*/
 # Per-study run outputs (never commit large results; release on Zenodo)
 studies/*/results/raw/
 studies/*/results/logs/
+
+# KiCad: per-user view state and backups
+*.kicad_prl
+*-backups/
+fp-info-cache

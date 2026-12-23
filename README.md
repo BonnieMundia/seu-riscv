@@ -30,6 +30,8 @@ layouts, demo and paper draft (`studies/seu/paper/paper.md`, not yet submitted o
 ## Try it
 ```sh
 make demo                       # one bit flip, four versions of the CPU, live
+make explorer                   # 3D page: the finished chips running in your browser
+make board                      # KiCad demonstration board: build, check, export (concept, not manufactured)
 make gate1                      # golden outputs + instruction-by-instruction check
 make fi-test                    # injector and variant tests
 make smoke                      # 70 injections, a few seconds

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When one bit goes wrong: a chip you can hit</title>
+<style>
+:root{--bg:#0a0c10;--card:rgba(17,20,27,.88);--line:rgba(255,255,255,.11);--text:#eceff4;--dim:#a2abb9;--accent:#f5a524;--good:#5fd08a;--bad:#ff6b74;--warn:#f5b942}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;backdrop-filter:blur(10px)}
+p{margin:.35em 0}.dim{color:var(--dim)}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.bad{color:var(--bad)}.ok{color:var(--good)}
+button,select{font:inherit;color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover:not(:disabled),select:hover{background:rgba(255,255,255,.15)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}select option{background:#1a1e27}
+.go{background:var(--accent);color:#1b1200;border-color:transparent;font-weight:650}.go:hover:not(:disabled){background:#ffb947}
+.hit{background:#d8323d;border-color:transparent;font-weight:650}.hit:hover:not(:disabled){background:#ee4954}
+header{position:fixed;top:14px;left:16px;right:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}header>*{pointer-events:auto}
+h1{font-size:17px;margin:0 8px 0 0;font-weight:650;text-shadow:0 1px 8px #000}label{color:var(--dim);display:flex;gap:6px;align-items:center}
+#left{position:fixed;left:16px;top:66px;width:330px;display:flex;flex-direction:column;gap:10px;max-height:calc(100% - 190px);overflow:auto}
+#right{position:fixed;right:16px;top:66px;width:318px;max-height:calc(100% - 190px);overflow:auto}
+#tour h2{font-size:19px;margin:2px 0 6px;line-height:1.25}#tour p{font-size:15px}.row{display:flex;gap:8px;align-items:center}.row .sp{flex:1}
+.result{border-top:1px solid var(--line);padding-top:8px}.x{float:right;padding:0 8px;background:none;border:0;font-size:18px;color:var(--dim)}
+#banner b:first-child{font-size:19px}#banner.good{border-color:var(--good)}#banner.bad{border-color:var(--bad);color:var(--text)}#banner.warn{border-color:var(--warn)}#banner.good>b{color:var(--good)}#banner.bad>b{color:var(--bad)}#banner.warn>b{color:var(--warn)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0}dt{color:var(--dim)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.tabs{display:flex;gap:4px;margin:-4px -6px 10px}.tabs button{flex:1;border:0;background:none;color:var(--dim)}.tabs button[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--text)}
+h3{font-size:12px;font-weight:600;color:var(--dim);margin:12px 0 4px}h3:first-child{margin-top:0}#spread h3{margin-top:12px}.big{font-size:17px;min-height:26px}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px}.rd{background:#17465e;color:#a6e4ff}.wr{background:#5e1b3c;color:#ffc0dc}
+#regs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px 8px;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace}#regs div{cursor:pointer;white-space:nowrap}#regs div:hover{background:rgba(255,255,255,.1)}#regs i{font-style:normal;color:var(--dim);display:inline-block;width:27px}#regs .zero{opacity:.5}#regs .bad{font-weight:700}
+#spark{width:100%;height:34px;display:block;margin-top:6px}#hits{margin:6px 0 0;padding-left:18px}
+#tally div{display:grid;grid-template-columns:94px 1fr 46px;gap:8px;align-items:center;margin:5px 0}#tally em{height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden}#tally i{display:block;height:100%;border-radius:5px}#tally b{text-align:right}
+.meter{height:3px;background:rgba(255,255,255,.08);margin:8px 0}#hours{height:100%;background:var(--accent);width:0}
+footer{position:fixed;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}footer>*{pointer-events:auto}
+#transport{width:min(1020px,100%);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px}
+#track{position:relative;flex:1 1 180px;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}#bar{height:100%;width:0;border-radius:4px;background:var(--accent)}#bar.over{background:var(--bad)}#marks i{position:absolute;top:-4px;width:3px;height:16px;margin-left:-1px;background:#ff2a3a;border-radius:2px}
+#speed{width:110px;accent-color:var(--accent)}#speedText{min-width:112px;font-variant-numeric:tabular-nums}#count{font-variant-numeric:tabular-nums;min-width:128px;text-align:right}
+#legend{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:12.5px}#legend button,#legend span{display:flex;align-items:center;gap:6px;padding:3px 9px;background:var(--card);border:1px solid var(--line);border-radius:8px}#legend i{width:10px;height:10px;border-radius:3px}#legend button[aria-pressed=true]{border-color:var(--text)}
+#tags span{position:fixed;left:0;top:0;pointer-events:none;font-size:12.5px;background:rgba(8,10,14,.78);padding:2px 8px;border-radius:6px;white-space:nowrap}
+#ruler{position:fixed;right:18px;bottom:112px;text-align:center;font-size:12px;pointer-events:none}#scale{border:1px solid var(--text);border-top:0;height:22px;line-height:18px;text-shadow:0 0 5px #000}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);text-align:center;z-index:5}
+dialog{max-width:640px;color:var(--text);background:#141821;border:1px solid var(--line);border-radius:14px;padding:22px 26px}dialog::backdrop{background:rgba(0,0,0,.6)}dialog h2{margin:0 0 8px}dialog li{margin:5px 0}
+#details{display:none}
+header::before{content:"";position:fixed;left:0;right:0;top:0;height:58px;background:linear-gradient(rgba(8,10,14,.92),rgba(8,10,14,.75));z-index:-1;pointer-events:none}
+@media(max-width:900px){
+ h1,#legend,header label span{display:none}#details{display:block}header{gap:6px;top:10px;left:10px;right:10px}header::before{height:104px}
+ header select{max-width:46vw}header button{padding:5px 9px}
+ #left{left:10px;right:10px;width:auto;top:auto;bottom:var(--foot,150px);max-height:44%;flex-direction:column-reverse}#tour p{font-size:14px}
+ #right{display:none;left:10px;right:10px;width:auto;top:112px;max-height:46%}.details #right{display:block}
+ footer{left:10px;right:10px;bottom:10px}#transport{padding:8px 10px;gap:8px}#transport button{padding:5px 9px}#track{flex-basis:100%}#speed{flex:1}#count{text-align:left}#ruler{bottom:auto;top:112px}.details #ruler{display:none}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the circuit board and chip. Drag to turn, scroll to zoom, click a cell to select it."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<header>
+  <h1>When one bit goes wrong</h1>
+  <label><span>Chip</span> <select id="chip" aria-label="Chip"></select></label>
+  <label><span>Program</span> <select id="program" aria-label="Program"></select></label>
+  <span class="row"><button data-view="board">Board</button><button data-view="package">Package</button><button data-view="die">Die</button><button data-view="cell">Cell</button></span>
+  <button id="again" hidden class="hit">Same hit on this chip</button>
+  <button id="openTour" hidden>Guided session</button>
+  <button id="details" aria-pressed="false">Details</button>
+  <button id="about">What is real here?</button>
+</header>
+<div id="left">
+  <section id="tour" class="card" aria-live="polite" hidden><button class="x" id="closeTour" aria-label="Close the guided session">×</button><span class="dim" id="tourNo"></span><h2 id="tourTitle"></h2><p id="tourText"></p><div class="row"><button id="back">Back</button><span class="sp"></span><button id="next" class="go">Next</button></div></section>
+  <section id="banner" class="card" role="status" hidden></section>
+  <section id="cell" class="card" hidden></section>
+</div>
+<aside id="right" class="card">
+  <div class="tabs" role="tablist"><button role="tab" id="tab-inside" aria-selected="true">Inside the CPU</button><button role="tab" id="tab-campaign" aria-selected="false">Many hits</button></div>
+  <div id="inside">
+    <h3>Instruction</h3><div id="asm" class="mono big"></div><div class="dim"><span id="func"></span> at <span id="pc" class="mono"></span></div>
+    <h3>The CPU is now</h3><div id="state"></div>
+    <h3>Last memory access</h3><div id="bus">–</div>
+    <div id="spread" hidden><h3>Damage</h3><div id="wrong"></div><canvas id="spark"></canvas><ul id="hits"></ul></div>
+    <h3>Registers (click one to find it on the die)</h3><div id="regs"></div>
+  </div>
+  <div id="campaign" hidden>
+    <p>Fires at random flip-flops at random moments, 31 copies of the chip at a time, and counts how each run ends.</p>
+    <div class="row"><button id="many" class="go">Start firing</button></div><div class="meter"><div id="hours"></div></div>
+    <div id="tally"></div><p id="rate"></p><p id="study" class="dim"></p>
+  </div>
+</aside>
+<div id="ruler" aria-hidden="true"><div id="scale"></div></div>
+<footer>
+  <div id="legend"></div>
+  <div id="transport" class="card"><button id="play" class="go">Run</button><button id="step" title="Advance one clock cycle">One cycle</button><button id="restart">Restart</button><button id="strike" class="hit">Random hit</button>
+    <div id="track"><div id="bar"></div><div id="marks"></div></div><span id="count"><span id="cycle">0</span> / <span id="total"></span></span>
+    <input id="speed" type="range" min="0" max="100" step="0.5" aria-label="Speed"><span id="speedText" class="dim"></span></div>
+</footer>
+<dialog id="real"><h2>What is real here?</h2>
+  <p><b>Real, from this project's results</b></p><ul>
+  <li>Every coloured cell on the die is a cell of the finished SKY130 layout, at its true place and size.</li>
+  <li>The metal shapes you see close up come from the SKY130 cell library.</li>
+  <li>The chip really runs: your browser works out every gate in every clock cycle. Fault-free runs match the project's verified simulator in output and cycle count.</li>
+  <li>Hits are computed, not scripted. __FAULTS__</li></ul>
+  <p><b>Illustration</b></p><ul>
+  <li>The board, package, pads and gold wires. No chip was ever made; this is what one could look like.</li>
+  <li>The upper metal layers and filler cells are left out, so that you can see the cells. Connections are drawn as straight lines, and the transistor pattern under the metal is schematic.</li>
+  <li>The particle. The study models only its effect: one flipped bit. Memory is assumed to be protected.</li></ul>
+  <div class="row"><span class="sp"></span><button id="closeReal" class="go">Close</button></div></dialog>
+<div id="loading"><p>Loading the chip…</p></div>
+<script>/*DATA*/</script>
+<script>/*ENGINE*/</script>
+<script>/*SCENE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -20,6 +20,10 @@
 #   make verdicts         judge the E1 and E2/E3 hypotheses from the raw campaign CSVs
 #   make demo             one register-bit flip in H0, H1, H2, H5, live (ARGS=--random)
 #   make paper-check      recompute the numbers in the paper's text from the results
+#   make explorer         rebuild and open the 3D page studies/seu/explorer/explorer.html
+#   make explorer-test    check the page's gate-level chips: golden runs + real faults (~1 min)
+#   make board            rebuild the KiCad board, check it, export pictures + 3D file (build/seu/board/)
+#   make board-check      KiCad's rules + 3 deliberate faults on studies/seu/board (~10 s)
 #   make figures          all paper figures (studies/seu/paper/figures/)
 #   make synth [RUN=1]    SKY130 netlist of VARIANT (+ LibreLane place & route with RUN=1)
 #   make clean            remove build outputs
@@ -70,7 +74,7 @@ MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check explorer explorer-test board board-check board-pdf board-png board-glb
 all: sim
 
 sw: $(HEX)
@@ -188,6 +192,39 @@ figures:
 paper-check:
 	$(PYTHON) studies/seu/analysis/check_paper.py
 	$(PYTHON) -m pytest -q studies/seu/analysis
+
+# The 3D page. Its chip data is committed; rebuild that with explorer/build_data.py after a new layout.
+explorer:
+	$(PYTHON) studies/seu/explorer/build_page.py
+	open studies/seu/explorer/explorer.html
+
+explorer-test:
+	node studies/seu/explorer/test_all.js
+
+# The demonstration board. KiCad needs its library lists; ours are kept apart from your own settings.
+KICAD   ?= /Applications/KiCad/KiCad.app/Contents
+BOARD   := studies/seu/board
+BOUT    := build/seu/board
+KCLI    := KICAD_CONFIG_HOME=$(CURDIR)/$(BOUT)/config $(KICAD)/MacOS/kicad-cli
+$(BOUT)/config/10.0/sym-lib-table:
+	mkdir -p $(@D)
+	cp $(KICAD)/SharedSupport/template/sym-lib-table $(KICAD)/SharedSupport/template/fp-lib-table $(@D)/
+
+board: $(BOUT)/config/10.0/sym-lib-table
+	python3 $(BOARD)/make_models.py
+	python3 $(BOARD)/make_sch.py
+	KICAD_CONFIG_HOME=$(CURDIR)/$(BOUT)/config $(KICAD)/Frameworks/Python.framework/Versions/3.9/bin/python3 $(BOARD)/make_pcb.py
+	$(MAKE) -j4 board-check board-pdf board-png board-glb
+
+board-pdf:
+	$(KCLI) sch export pdf -o $(BOUT)/schematic.pdf $(BOARD)/seu_board.kicad_sch
+board-png:
+	$(KCLI) pcb render --quality high --perspective --rotate "-35,0,18" --zoom 0.95 -w 1800 --height 1200 -o $(BOUT)/board.png $(BOARD)/seu_board.kicad_pcb
+board-glb:
+	$(KCLI) pcb export glb -f --subst-models --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask -o $(BOUT)/seu_board.glb $(BOARD)/seu_board.kicad_pcb
+
+board-check: $(BOUT)/config/10.0/sym-lib-table
+	KICAD_CONFIG_HOME=$(CURDIR)/$(BOUT)/config python3 $(BOARD)/check.py
 
 # SKY130: map the core to sky130_fd_sc_hd with our own Yosys run (keeps TMR copies apart), then
 # LibreLane (floorplan, place, CTS, route, STA, power). Needs LibreLane: ask Boniface before running.
