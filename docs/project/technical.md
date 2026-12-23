@@ -446,7 +446,7 @@ Add `studies/<study>/sw/x.c` and one function in `studies/<study>/sw/ref/workloa
 ### 8.2 Deliverables
 Built: figures and tables from code, paper draft (`studies/seu/paper/paper.md`), README, command-line demo.
 
-**Not built**, although named in earlier plans: the SwiftUI visualizer, the demo video, the trace/diff export, `viz/` and `web_export/`, and an IEEE-format version of the paper.
+**Not built**, although named in earlier plans: the SwiftUI visualizer, the trace/diff export, `viz/` and `web_export/`, and an IEEE-format version of the paper. The demo video was made on 23 Dec 2026 (`studies/seu/film/`, `make film`), and a browser-based 3D explorer (`studies/seu/explorer/`) was added.
 
 ### 8.3 Known limits (paper, section 5)
 - Simulation only; single bit flips; RAM assumed protected; every bit assumed equally likely to be hit.

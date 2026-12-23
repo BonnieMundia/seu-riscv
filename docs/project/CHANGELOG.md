@@ -10,7 +10,8 @@ On "update docs": re-read the repo from the latest commit below onwards (`git lo
 add what changed, bump the version, and add an entry here listing the changes.
 
 ## Correction (23 Dec 2026) — repo at `3a2f511`
-**summary.md** only: it said the interactive viewer and demo video had not been made. Both now exist (3D explorer and film); link to the project page added.
+**summary.md**: it said the interactive viewer and demo video had not been made. Both now exist (3D explorer and film); link to the project page added.
+**technical.md**, list of what was not built: demo video removed from the list; film and 3D explorer noted.
 
 ## v3 (22 Dec 2026) — repo at `2dd42c7`
 Covers `361b4b9..2dd42c7`: Gates 3 and 4 built and signed off.
