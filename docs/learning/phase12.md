@@ -31,6 +31,13 @@ One run is an example, not a rate. For rates use the paper's tables.
 bit just sits in x8. Later the program uses x8, takes a different path, and almost 2,000 cells differ. It is
 like a wrong entry in a routing table: harmless until a packet needs that route.
 
+## Explore the scenes in Blender
+`make film-blend` (under a minute) saves `board_and_package.blend` and `chip_layers.blend` in `studies/seu/film/`.
+They are not on GitHub (36 MB, and the command recreates them). The movement in them is ordinary keyframes.
+Layer names in the chip file: `diff` and `poly` make the transistors, `li1` and `met1`-`met5` are wires from
+bottom to top, `licon`, `mcon`, `via`-`via4` join them. A star (`li1*`) marks the struck flip-flop.
+What breaks without it: nothing in the film; you just cannot click on things.
+
 ## Do it yourself
 1. **Look at the numbers.** Run `node studies/seu/film/extract_run.js`. The pairs read "cycles after the hit :
    wrong cells / wrong memory words". Predict where the memory first goes wrong. Expected: after about 380 cycles.

@@ -155,8 +155,49 @@ def aim(cam, at, target, up=None):
         cam.rotation_euler = __import__("mathutils").Matrix((x, y, z)).transposed().to_euler()
 
 
+def save_blend(update, look_at):
+    """Turn the scripted movement into ordinary keyframes and save the scene as a Blender file."""
+    s = bpy.context.scene
+    s.frame_start, s.frame_end = 0, LENGTH[SHOT] - 1
+    sockets = [(m, i) for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"
+               for i in n.inputs if i.name in ("Alpha", "Emission Strength", "Base Color", "Emission Color") and not i.is_linked]
+    plain = lambda v: tuple(v) if hasattr(v, "__len__") else v
+    tracks = [(o, k) for o in s.objects for k in ("location", "rotation_euler", "scale", "hide_render")]
+    tracks += [(i, "default_value") for _, i in sockets] + [(l, "energy") for l in bpy.data.lights] + [(c, "clip_start") for c in bpy.data.cameras]
+    values, last = [], None
+    for f in range(LENGTH[SHOT]):
+        update(f)
+        e = s.camera.rotation_euler                                        # no sudden full turns between two frames
+        if last:
+            e.make_compatible(last)
+        last = e.copy()
+        s.camera.rotation_euler = e
+        values.append([plain(getattr(o, k)) for o, k in tracks])
+    for t, (o, k) in enumerate(tracks):
+        v = [row[t] for row in values]
+        if all(x == v[0] for x in v):
+            continue
+        for f, x in enumerate(v):
+            if f and f + 1 < len(v) and v[f - 1] == x == v[f + 1]:         # nothing happens here: no keyframe needed
+                continue
+            setattr(o, k, x); o.keyframe_insert(k, frame=f)
+            if k == "hide_render":
+                o.hide_viewport = x; o.keyframe_insert("hide_viewport", frame=f)
+    s.frame_set(look_at)
+    for screen in bpy.data.screens:                                        # open with a coloured view through the camera
+        for a in screen.areas:
+            if a.type == "VIEW_3D":
+                a.spaces[0].shading.type = "MATERIAL"; a.spaces[0].region_3d.view_perspective = "CAMERA"; a.spaces[0].clip_end = 5000
+    bpy.ops.file.pack_all()
+    path = f"{HERE}/{ {'open': 'board_and_package', 'chip': 'chip_layers'}.get(SHOT, SHOT) }.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
+    print("SAVED", path, len(s.objects), "objects")
+
+
 def render(update):
     s = bpy.context.scene
+    if os.environ.get("SAVE"):
+        return save_blend(update, int(os.environ["SAVE"]))
     folder = f"{OUT}/{SHOT}" if PERCENT == 100 and STEP == 1 else f"{OUT}/test_{SHOT}"
     os.makedirs(folder, exist_ok=True)
     for f in range(0, LENGTH[SHOT], STEP):

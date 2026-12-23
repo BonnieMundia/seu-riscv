@@ -38,3 +38,7 @@ studies/*/results/logs/
 *.kicad_prl
 *-backups/
 fp-info-cache
+
+# Blender scenes: recreate with make film-blend
+*.blend
+*.blend1

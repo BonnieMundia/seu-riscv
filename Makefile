@@ -25,6 +25,7 @@
 #   make board            rebuild the KiCad board, check it, export pictures + 3D file (build/seu/board/)
 #   make board-check      KiCad's rules + 3 deliberate faults on studies/seu/board (~10 s)
 #   make film             render the Blender film studies/seu/film/bitflip.mp4 (needs make board; ~10 min)
+#   make film-blend       save two film scenes as Blender files, to explore and edit
 #   make figures          all paper figures (studies/seu/paper/figures/)
 #   make synth [RUN=1]    SKY130 netlist of VARIANT (+ LibreLane place & route with RUN=1)
 #   make clean            remove build outputs
@@ -75,7 +76,7 @@ MAXCYC  ?= 1000000
 PYTHON  ?= $(HOME)/.venv/bin/python
 TARGETS := studies/$(STUDY)/targets
 
-.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check explorer explorer-test board board-check board-pdf board-png board-glb film film-data
+.PHONY: all sw sim wave golden check lockstep gate1 ffs targets fi fi-test stats-test rates smoke campaign figures synth clean variant-diff cells verdicts demo paper-check explorer explorer-test board board-check board-pdf board-png board-glb film film-data film-blend
 all: sim
 
 sw: $(HEX)
@@ -238,6 +239,10 @@ film-data:
 film: film-data
 	for shot in chip spread open board answer; do blender -b --python-exit-code 1 --python $(FILM)/film.py -- $$shot || exit 1; done
 	blender -b --python-exit-code 1 --python $(FILM)/film_cut.py
+
+film-blend:
+	SAVE=70 blender -b --python-exit-code 1 --python $(FILM)/film.py -- open
+	SAVE=150 blender -b --python-exit-code 1 --python $(FILM)/film.py -- chip
 
 # SKY130: map the core to sky130_fd_sc_hd with our own Yosys run (keeps TMR copies apart), then
 # LibreLane (floorplan, place, CTS, route, STA, power). Needs LibreLane: ask Boniface before running.
