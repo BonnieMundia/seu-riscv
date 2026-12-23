@@ -20,6 +20,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tables  # noqa: E402
+sys.path.insert(0, os.path.join(tables.ROOT, "platform", "stats"))
+from rates import wilson  # noqa: E402
 from tables import BITS, ROOT, UNITS, VARIANTS, WL, load  # noqa: E402
 
 W1, W2, W4 = "w1_matmul", "w2_qsort", "w4_attitude"
@@ -154,6 +156,30 @@ def claims():
     say("4.3", f"about {f(('reg_next_pc', '9+')):.0f}% of the time in bits 9 and up and {f(('reg_next_pc', '2-8')):.0f}% in bits 2–8")
     say("4.3", f"about {f(('reg_pc', '9+'), ('reg_pc', '2-8')):.0f}% of the time, except bit 1 ({f(('reg_pc', '1')):.0f}%)")
     say("4.3", f"only {q3['e1_sites_wider_than_15pts']} of {q3['e1_sites']} were")
+    # 4.4: the replay on the finished netlists (studies/seu/explorer/test_all.js)
+    with open(os.path.join(ROOT, "studies/seu/explorer/data/fault_check.json")) as fh:
+        chk = json.load(fh)
+    pairs = [(*k.split(">"), n) for c in chk["chips"] for k, n in c["pairs"].items()]
+    count = lambda t: sum(n for a, b, n in pairs if t(a, b))  # noqa: E731
+    rtl, both = count(lambda a, b: a in FAIL), count(lambda a, b: a in FAIL and b in FAIL)
+    kind, only = count(lambda a, b: a in FAIL and a == b), count(lambda a, b: a not in FAIL and b in FAIL)
+    assert count(lambda a, b: True) == chk["runs"] and count(lambda a, b: a == b) == chk["same"]
+    assert both + only == rtl, "the two levels no longer count the same number of failures"
+    drawn, per = sum(c["drawn"] for c in chk["chips"]), {c["drawn"] for c in chk["chips"]}
+    ran = {w: ", ".join(c["variant"].upper() for c in chk["chips"] if c["workload"] == w) for w in (W1, W2)}
+    differ = [d.split(":")[0] for c in chk["chips"] for d in c["differ"]]
+    state = differ.count("cpu_state")
+    assert all(re.match(r"cpu_state|instr_|is_|decoded_", d) for d in differ) and len(differ) == chk["runs"] - chk["same"]
+    share = lambda k, n: ci(k / n, wilson(k, n))  # noqa: E731
+    say("4.4", f"{per.pop()} per variant, on W1 ({ran[W1]}) or W2 ({ran[W2]})")
+    say("4.4", f"in all {chk['golden']} combinations of variant and workload")
+    say("4.4", f"Of the {drawn:,} sampled injections, {drawn-chk['runs']} aim at a bit")
+    say("4.4", f"Of the other {chk['runs']:,}, {chk['same']:,} end with the same outcome: {share(chk['same'], chk['runs'])}")
+    say("4.4", f"Of the {rtl} injections that fail in the RTL, {both} also fail on the netlist ({share(both, rtl)}), "
+               f"and {kind} fail in the same way ({share(kind, rtl)}). Another {only} fail only on the netlist, so both levels count {rtl} failures")
+    say("4.4", f"All {len(differ)} differences come from flips in control logic: {state} in the state register")
+    say("4.4", f"and {len(differ)-state} in decoder registers")
+    say("5", f"the same outcome in {100*chk['same']/chk['runs']:.1f}% of injections")
     # conclusion
     gone = lambda r: f"{100*(1-r):.0f}%"  # noqa: E731
     say("6", f"removed about {gone(rat[f'h4/{W1}']['ratio'])} (W1), {gone(rat[f'h4/{W4}']['ratio'])} (W4) and "

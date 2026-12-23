@@ -14,7 +14,7 @@ let worst = 1;
 for (const v of which) {
   const e = new Engine(JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(D, v + ".json.gz")))));
   const mine = rows.filter((r) => r.variant === v), here = mine.filter((r) => r.name in e.ff);
-  let same = 0, sameCycles = 0; const diff = [];
+  let same = 0, sameCycles = 0; const diff = [], pairs = {};             // pairs: "RTL outcome > chip outcome" -> how often
   for (let i = 0; i < here.length; i += 31) {
     const batch = here.slice(i, i + 31), p = programs[batch[0].workload];
     e.planned = batch.map((r, k) => ({ ff: e.ff[r.name], lane: k + 1, cycle: r.cycle }));
@@ -23,12 +23,14 @@ for (const v of which) {
     while (e.running()) e.step(2 * p.cycles);
     batch.forEach((r, k) => {
       const got = classify(e.result[k + 1], p.outputs);
+      const pair = r.outcome + ">" + got; pairs[pair] = (pairs[pair] || 0) + 1;
       if (got === r.outcome) { same++; if (e.result[k + 1].cycles === r.cycles) sameCycles++; }
       else diff.push(`${r.name}@${r.cycle} rtl=${r.outcome} chip=${got}`);
     });
   }
   worst = Math.min(worst, same / here.length);
   console.log(`${v}: ${same}/${here.length} same outcome (${sameCycles} also same cycle count); ${mine.length - here.length} sites not on the finished chip`);
+  console.log("PAIRS " + JSON.stringify({ variant: v, workload: mine[0].workload, drawn: mine.length, same_cycles: sameCycles, pairs, differ: diff.map((d) => d.split("@")[0]) }));
   if (diff.length) console.log("   " + diff.slice(0, 12).join("\n   "));
 }
 process.exit(worst < 0.98 ? 1 : 0);

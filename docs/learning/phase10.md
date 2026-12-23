@@ -30,7 +30,10 @@ the RTL then tends to hang, while the gates do something else. Ten of the 16 cha
 failure or back, five each way, so they do not push the failure rate in one direction.
 
 **What this does and does not say:** it supports using RTL injection for this study's rates, on W1 and W2.
-It is one sample, not a new campaign, and the paper does not use it.
+It is one sample, not a new campaign. The paper reports it in Section 4.4.
+
+**Why 99.6% alone is not enough:** most hits do nothing, so two simulators agree on them easily. Look at the
+323 hits that fail in the study: 318 (98.5%) also fail on the finished chip.
 
 **A trap we hit:** synthesis renumbered the state register. The page showed "Storing to memory" during an
 instruction fetch, which was the clue. Comparing every flip-flop with the RTL found and fixed it.

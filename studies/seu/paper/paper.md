@@ -321,10 +321,31 @@ about 6% of the time, except bit 1 (60%), which the core's alignment check exami
 predicted that most per-bit intervals of the small campaign would be wider than ±15 points; only 23 of
 62 were (Q3, not supported), because Wilson intervals are narrow near 0% and 100%.
 
+### 4.4 Check on the finished layouts
+All campaigns flip bits in the RTL, but a chip is built from the placed and routed netlist. To see whether that
+matters, we replayed a random sample of the E2 and E5 whole-chip injections on the six finished SKY130 netlists:
+620 per variant, on W1 (H1, H2, H3, H5) or W2 (H0, H4), each with the same bit, cycle and program. A
+separate simulator evaluates every gate once per clock cycle, without gate delays (`make explorer-test`). Without
+faults it gives the RTL's outputs and cycle counts in all 30 combinations of variant and workload.
+Registers were matched to netlist flip-flops by name, and the match was checked against RTL waveforms.
+
+Of the 3,720 sampled injections, 5 aim at a bit with no flip-flop of its own in the netlist. Of the other 3,715,
+3,699 end with the same outcome: 99.6% [99.3, 99.7]. Most upsets are harmless, which makes agreement easy, so
+the failures are the harder test. Of the 323 injections that fail in the RTL, 318 also fail on the
+netlist (98.5% [96.4, 99.3]), and 312 fail in the same way (96.6% [94.0, 98.1]). Another 5 fail only on the
+netlist, so both levels count 323 failures: this sample shows no net shift in the failure rate.
+
+All 16 differences come from flips in control logic: 9 in the state register and 7 in decoder registers. The state
+register is one-hot, so any single flip gives a state that the design does not define. PicoRV32 marks its state `case`
+as `full_case` and `parallel_case`, which allows synthesis to assume that this never happens: the RTL matches no
+branch and all of these runs hang, while the gates may do something else. This was a check made after the
+campaigns, without a hypothesis written in advance, and it does not cover W3–W5 or timing.
+
 ## 5. Threats to validity
 - **RTL-level injection.** We flip flip-flops of the synthesised design but simulate the RTL. The
   gate-level netlist merges a few more bits (642 vs 647 non-memory flip-flop bits at generic
-  gate level) and the SKY130 netlist differs again.
+  gate level) and the SKY130 netlist differs again. On a sample from W1 and W2 the finished netlists gave
+  the same outcome in 99.6% of injections (Section 4.4); single flips in the state register can end differently.
 - **Equal upset rate per bit.** The per-chip comparison assumes every flip-flop and register-file
   bit is equally likely to be upset. Real register files are often custom cells with different
   sensitivity.
